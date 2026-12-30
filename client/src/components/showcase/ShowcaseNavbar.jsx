@@ -17,13 +17,13 @@ export default function ShowcaseNavbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[60px] md:h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link to="/" className="flex items-center group">
           <img
             src="/anyweb-logo.png"
             alt="anyweb — Web Solutions & Digital Ecosystem"
-            className="h-10 w-auto object-contain"
+            className="h-9 md:h-10 w-auto object-contain"
           />
         </Link>
 
@@ -87,7 +87,7 @@ export default function ShowcaseNavbar() {
         {/* Mobile menu button */}
         <button
           onClick={() => setMobileOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 md:hidden"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-700 md:hidden"
           aria-label="Toggle Menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
