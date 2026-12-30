@@ -56,19 +56,21 @@ export default function GlowAndGraceSite({ business }) {
 
       {/* Hero — Full-bleed edge-to-edge spa banner with smooth taupe gradient */}
       {isVisible('s-hero') && (
-        <section style={{ backgroundColor: '#564741' }} className="relative overflow-hidden text-white">
-          <img
-            src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798614594/showcasehub/assets/glow-and-grace/hero.jpg'}
-            alt="Glow & Grace Spa"
-            className="absolute inset-0 h-full w-full object-cover object-right hidden lg:block"
-          />
-          <div
-            className="pointer-events-none absolute inset-0 hidden lg:block"
-            style={{
-              background:
-                'linear-gradient(90deg, #564741 0%, #564741 28%, rgba(86,71,65,0.88) 44%, rgba(86,71,65,0.25) 66%, rgba(86,71,65,0.0) 100%)',
-            }}
-          />
+        <section style={{ backgroundColor: '#564741' }} className="relative text-white">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+            <img
+              src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798624288/showcasehub/assets/glow-and-grace/hero-final.jpg'}
+              alt="Glow & Grace Spa"
+              className="hidden h-full w-full object-cover object-center lg:block lg:ml-[18%] lg:w-[82%]"
+            />
+            <div
+              className="absolute inset-0 hidden lg:block"
+              style={{
+                background:
+                  'linear-gradient(90deg, #564741 0%, #564741 26%, rgba(86,71,65,0.88) 42%, rgba(86,71,65,0.22) 64%, rgba(86,71,65,0.0) 100%)',
+              }}
+            />
+          </div>
           <div className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:px-8 lg:py-28">
             <div className="max-w-xl">
               <h1 className="font-serif text-3xl font-bold leading-[1.12] sm:text-5xl lg:text-[54px]">
@@ -94,9 +96,9 @@ export default function GlowAndGraceSite({ business }) {
               </div>
             </div>
             <img
-              src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798614594/showcasehub/assets/glow-and-grace/hero.jpg'}
+              src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798624288/showcasehub/assets/glow-and-grace/hero-final.jpg'}
               alt="Glow & Grace Spa"
-              className="mt-8 h-60 w-full rounded-xl object-cover object-right shadow-xl sm:h-72 lg:hidden"
+              className="mt-8 h-60 w-full rounded-xl object-cover object-center shadow-xl sm:h-72 lg:hidden"
             />
           </div>
           <div className="absolute -bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-full border border-stone-200 bg-white px-5 py-1.5 text-xs font-semibold text-stone-800 shadow-md whitespace-nowrap">

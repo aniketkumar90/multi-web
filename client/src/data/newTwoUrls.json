@@ -1,0 +1,31 @@
+{
+  "kanak-jewels": {
+    "craft": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/kanak-jewels/craft.jpg",
+    "cat1": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/kanak-jewels/cat1.jpg",
+    "cat5": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/kanak-jewels/cat5.jpg",
+    "prod4": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/kanak-jewels/prod4.jpg",
+    "prod1": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/kanak-jewels/prod1.jpg",
+    "cat3": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/kanak-jewels/cat3.jpg",
+    "cat2": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/kanak-jewels/cat2.jpg",
+    "prod3": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/kanak-jewels/prod3.jpg",
+    "cat4": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/kanak-jewels/cat4.jpg",
+    "prod2": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/kanak-jewels/prod2.jpg",
+    "hero": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625661/showcasehub/assets/kanak-jewels/hero.jpg",
+    "thumb": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625661/showcasehub/assets/kanak-jewels/thumb.jpg"
+  },
+  "the-spice-table": {
+    "dish5": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/the-spice-table/dish5.jpg",
+    "exp3": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/the-spice-table/exp3.jpg",
+    "exp2": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/the-spice-table/exp2.jpg",
+    "dish2": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/the-spice-table/dish2.jpg",
+    "dish1": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/the-spice-table/dish1.jpg",
+    "exp4": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/the-spice-table/exp4.jpg",
+    "exp1": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/the-spice-table/exp1.jpg",
+    "book": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/the-spice-table/book.jpg",
+    "dish3": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/the-spice-table/dish3.jpg",
+    "dish4": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625660/showcasehub/assets/the-spice-table/dish4.jpg",
+    "story": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625661/showcasehub/assets/the-spice-table/story.jpg",
+    "hero": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625661/showcasehub/assets/the-spice-table/hero.jpg",
+    "thumb": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798625661/showcasehub/assets/the-spice-table/thumb.jpg"
+  }
+}

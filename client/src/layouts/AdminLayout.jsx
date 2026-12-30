@@ -39,12 +39,10 @@ export default function AdminLayout() {
       {/* Sidebar */}
       <aside className="hidden h-full w-64 shrink-0 flex-col border-r border-white/10 bg-slate-900/60 md:flex">
         <div className="flex h-16 items-center gap-2.5 border-b border-white/10 px-5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-fuchsia-500">
-            <Layers className="h-4 w-4 text-white" />
-          </div>
+          <img src="/anyweb-icon.png" alt="anyweb" className="h-8 w-8 rounded-lg bg-white p-0.5 object-contain" />
           <div className="leading-tight">
-            <p className="text-sm font-bold text-white">ShowcaseHub</p>
-            <p className="text-[10px] uppercase tracking-widest text-indigo-400">Admin CMS</p>
+            <p className="text-sm font-bold text-white">anyweb</p>
+            <p className="text-[10px] uppercase tracking-widest text-blue-400">Admin CMS</p>
           </div>
         </div>
 

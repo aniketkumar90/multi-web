@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Layers, Menu, X, ShieldCheck } from 'lucide-react';
-import { usePlatform } from '../../context/PlatformContext';
+import { Layers, Menu, X } from 'lucide-react';
 
 export default function ShowcaseNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
-  const { adminUser } = usePlatform();
 
   const navLinks = [
     { label: 'Home', to: '/' },
@@ -19,13 +17,12 @@ export default function ShowcaseNavbar() {
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 shadow-md shadow-orange-500/25">
-            <Layers className="h-5 w-5 text-white" />
-          </div>
-          <span className="text-xl font-extrabold tracking-tight text-slate-900">
-            Showcase<span className="text-orange-500">Hub</span>
-          </span>
+        <Link to="/" className="flex items-center group">
+          <img
+            src="/anyweb-logo.png"
+            alt="anyweb — Web Solutions & Digital Ecosystem"
+            className="h-10 w-auto object-contain"
+          />
         </Link>
 
         {/* Centered Desktop Nav */}
@@ -60,11 +57,10 @@ export default function ShowcaseNavbar() {
             Book a Demo
           </Link>
           <Link
-            to={adminUser ? '/admin' : '/admin/login'}
+            to="/projects"
             className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white shadow-md shadow-orange-500/25 transition hover:bg-orange-600"
           >
-            <ShieldCheck className="h-3.5 w-3.5" />
-            {adminUser ? 'Dashboard' : 'Admin Login'}
+            Explore Sites
           </Link>
         </div>
 
@@ -100,11 +96,11 @@ export default function ShowcaseNavbar() {
               Book a Demo
             </Link>
             <Link
-              to={adminUser ? '/admin' : '/admin/login'}
+              to="/projects"
               onClick={() => setMobileOpen(false)}
               className="rounded-xl bg-orange-500 py-2.5 text-center text-sm font-bold text-white"
             >
-              {adminUser ? 'Dashboard' : 'Admin Login'}
+              Explore Sites
             </Link>
           </div>
         </div>

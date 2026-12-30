@@ -185,13 +185,15 @@ export default function BusinessManager() {
                   onChange={(e) => setForm({ ...form, componentKey: e.target.value })}
                   className="w-full rounded-lg border border-white/10 bg-slate-950 px-3 py-2 text-white outline-none"
                 >
-                  <option value="apex-athletic">Apex Athletic Club</option>
+                  <option value="apex-athletic">Apex Athletic Club (Fitness)</option>
                   <option value="hostelease">HostelEase SaaS</option>
-                  <option value="autofix-express">AutoFix Express</option>
-                  <option value="pharmaquick">PharmaQuick</option>
-                  <option value="glow-and-grace">Glow & Grace</option>
-                  <option value="rationmart">RationMart</option>
-                  <option value="brew-and-bloom">Brew & Bloom</option>
+                  <option value="autofix-express">AutoFix Express (Automotive)</option>
+                  <option value="pharmaquick">PharmaQuick (Pharmacy)</option>
+                  <option value="glow-and-grace">Glow & Grace (Salon & Spa)</option>
+                  <option value="rationmart">RationMart (Grocery)</option>
+                  <option value="brew-and-bloom">Brew & Bloom (Cafe)</option>
+                  <option value="kanak-jewels">Kanak Jewels (Jewelry)</option>
+                  <option value="the-spice-table">The Spice Table (Restaurant)</option>
                 </select>
               </div>
               <div>

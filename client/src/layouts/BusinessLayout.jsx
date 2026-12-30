@@ -12,7 +12,6 @@ export default function BusinessLayout() {
   const { getBusinessBySlug } = usePlatform();
 
   const [device, setDevice] = useState('desktop');
-  const [showReference, setShowReference] = useState(false);
 
   const fullView = searchParams.get('fullview') === 'true';
   const isEmbed = searchParams.get('embed') === 'true';
@@ -23,7 +22,7 @@ export default function BusinessLayout() {
       document.title = business.content?.websiteTitle || business.name;
     }
     return () => {
-      document.title = 'ShowcaseHub — Multi-Business Website Showcase Platform';
+      document.title = 'anyweb — Web Solutions & Digital Ecosystem';
     };
   }, [business]);
 
@@ -34,7 +33,6 @@ export default function BusinessLayout() {
     } else {
       next.set('fullview', 'true');
       setDevice('desktop');
-      setShowReference(false);
     }
     setSearchParams(next, { replace: true });
   };
@@ -63,7 +61,7 @@ export default function BusinessLayout() {
   }
 
   const embedUrl = `/business/${slug}${pageSlug ? `/${pageSlug}` : ''}?embed=true`;
-  const useIframePreview = !fullView && !showReference && (device === 'tablet' || device === 'mobile');
+  const useIframePreview = !fullView && (device === 'tablet' || device === 'mobile');
 
   return (
     <div className={`min-h-screen ${fullView ? 'bg-white' : 'bg-slate-900'}`}>
@@ -73,22 +71,9 @@ export default function BusinessLayout() {
         setDevice={setDevice}
         fullView={fullView}
         onToggleFullView={toggleFullView}
-        showReference={showReference}
-        setShowReference={setShowReference}
       />
 
-      {showReference && business.referenceImage ? (
-        <div className="bg-slate-950 p-4 sm:p-8 flex flex-col items-center">
-          <p className="mb-4 text-xs uppercase tracking-widest text-amber-300">
-            Original Uploaded Gemini Reference — {business.name}
-          </p>
-          <img
-            src={business.referenceImage}
-            alt={`${business.name} original reference`}
-            className="max-w-3xl w-full rounded-xl shadow-2xl border border-white/10"
-          />
-        </div>
-      ) : useIframePreview ? (
+      {useIframePreview ? (
         <div className="flex min-h-[calc(100vh-3rem)] flex-col items-center px-3 py-6">
           <div className="mb-3 flex items-center gap-2 text-[11px] font-medium text-slate-400">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />

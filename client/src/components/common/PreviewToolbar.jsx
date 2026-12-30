@@ -7,9 +7,6 @@ import {
   Smartphone,
   Maximize2,
   Minimize2,
-  Image as ImageIcon,
-  Globe,
-  Settings,
 } from 'lucide-react';
 
 export default function PreviewToolbar({
@@ -18,8 +15,6 @@ export default function PreviewToolbar({
   setDevice,
   fullView,
   onToggleFullView,
-  showReference,
-  setShowReference,
 }) {
   if (fullView) {
     return (
@@ -47,10 +42,6 @@ export default function PreviewToolbar({
           </Link>
           <div className="hidden h-5 w-px bg-white/10 sm:block" />
           <div className="flex items-center gap-2 min-w-0">
-            <span
-              className="h-2.5 w-2.5 shrink-0 rounded-full"
-              style={{ backgroundColor: business.colors?.primary || '#6366F1' }}
-            />
             <span className="truncate text-xs font-semibold text-white sm:text-sm">
               {business.name}
             </span>
@@ -83,37 +74,8 @@ export default function PreviewToolbar({
           ))}
         </div>
 
-        {/* Right: Reference toggle + Admin + Full View */}
+        {/* Right: Full View */}
         <div className="flex items-center gap-1.5 sm:gap-2">
-          {business.referenceImage && (
-            <button
-              onClick={() => setShowReference((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
-                showReference
-                  ? 'border-amber-400/50 bg-amber-500/20 text-amber-200'
-                  : 'border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
-              }`}
-            >
-              {showReference ? (
-                <>
-                  <Globe className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Live Site</span>
-                </>
-              ) : (
-                <>
-                  <ImageIcon className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Original Ref</span>
-                </>
-              )}
-            </button>
-          )}
-          <Link
-            to={`/admin/content?business=${business.id}`}
-            title="Edit this business in Admin"
-            className="hidden sm:inline-flex items-center justify-center rounded-lg border border-white/10 bg-white/5 p-1.5 text-slate-300 transition hover:bg-white/10 hover:text-white"
-          >
-            <Settings className="h-3.5 w-3.5" />
-          </Link>
           <button
             onClick={onToggleFullView}
             className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-500"

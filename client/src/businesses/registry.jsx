@@ -6,6 +6,8 @@ import PharmaQuickSite from './pharmaquick/PharmaQuickSite';
 import GlowAndGraceSite from './glow-and-grace/GlowAndGraceSite';
 import RationMartSite from './rationmart/RationMartSite';
 import BrewAndBloomSite from './brew-and-bloom/BrewAndBloomSite';
+import KanakJewelsSite from './kanak-jewels/KanakJewelsSite';
+import SpiceTableSite from './the-spice-table/SpiceTableSite';
 
 const SITE_MAP = {
   'apex-athletic': ApexAthleticSite,
@@ -15,6 +17,8 @@ const SITE_MAP = {
   'glow-and-grace': GlowAndGraceSite,
   rationmart: RationMartSite,
   'brew-and-bloom': BrewAndBloomSite,
+  'kanak-jewels': KanakJewelsSite,
+  'the-spice-table': SpiceTableSite,
 };
 
 export function renderBusinessWebsite(business, pageSlug, fullView) {

@@ -3,7 +3,7 @@ import { initialBusinesses, initialMediaLibrary } from '../data/initialBusinesse
 
 const PlatformContext = createContext(null);
 
-const STORAGE_KEY_BIZ = 'showcasehub_businesses_v9';
+const STORAGE_KEY_BIZ = 'showcasehub_businesses_v13';
 const STORAGE_KEY_MEDIA = 'showcasehub_media_v5';
 const STORAGE_KEY_AUTH = 'showcasehub_admin_auth_v1';
 
@@ -14,18 +14,29 @@ function sanitizeUrl(url) {
 }
 
 function sanitizeBusinessList(list) {
-  return list.map((b) => ({
-    ...b,
-    thumbnail: sanitizeUrl(b.thumbnail),
-    referenceImage: sanitizeUrl(b.referenceImage),
-    content: b.content
-      ? {
-          ...b.content,
-          heroImage: sanitizeUrl(b.content.heroImage),
-          favicon: sanitizeUrl(b.content.favicon),
-        }
-      : b.content,
-  }));
+  const existingIds = new Set(list.map((b) => b.id));
+  const missing = initialBusinesses.filter((ib) => !existingIds.has(ib.id));
+  const merged = [...list, ...missing];
+  return merged.map((b) => {
+    const def = initialBusinesses.find((ib) => ib.id === b.id);
+    const cleanedHero = sanitizeUrl(b.content?.heroImage);
+    const useHero =
+      cleanedHero && !cleanedHero.includes('-pack/01-hero')
+        ? cleanedHero
+        : def?.content?.heroImage || cleanedHero;
+    return {
+      ...b,
+      thumbnail: sanitizeUrl(b.thumbnail),
+      referenceImage: sanitizeUrl(b.referenceImage),
+      content: b.content
+        ? {
+            ...b.content,
+            heroImage: useHero,
+            favicon: sanitizeUrl(b.content.favicon),
+          }
+        : b.content,
+    };
+  });
 }
 
 export function PlatformProvider({ children }) {
@@ -55,6 +66,14 @@ export function PlatformProvider({ children }) {
       return null;
     }
   });
+
+  useEffect(() => {
+    try {
+      setBusinesses((prev) => sanitizeBusinessList(prev));
+    } catch {
+      // Ignore
+    }
+  }, []);
 
   useEffect(() => {
     try {

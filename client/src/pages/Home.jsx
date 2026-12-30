@@ -78,11 +78,11 @@ export default function Home() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/admin/login"
+                to="/contact"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-slate-950/90 px-6 py-3.5 text-sm font-bold text-white shadow-xl transition hover:bg-slate-900"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
-                Open Admin Panel
+                Book a Demo
               </Link>
             </div>
 
@@ -185,39 +185,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Clean White Showcase Grid */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-teal-600">
-              Live Portfolio
-            </p>
-            <h2 className="mt-1.5 text-3xl font-extrabold text-slate-900 sm:text-4xl">
-              Featured Business Websites
-            </h2>
+      {/* Light Gray Showcase Grid */}
+      <section className="bg-slate-100">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-5">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-teal-600">
+                Live Portfolio
+              </p>
+              <h2 className="mt-1.5 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+                Featured Business Websites
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-2 overflow-x-auto pb-1">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                    selectedCategory === cat
+                      ? 'bg-teal-600 text-white shadow-sm'
+                      : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                  selectedCategory === cat
-                    ? 'bg-teal-600 text-white shadow-sm'
-                    : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-                }`}
-              >
-                {cat}
-              </button>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.map((biz) => (
+              <BusinessCard key={biz.id} business={biz} />
             ))}
           </div>
-        </div>
-
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((biz) => (
-            <BusinessCard key={biz.id} business={biz} />
-          ))}
         </div>
       </section>
 

@@ -10,12 +10,60 @@ import {
   Store,
   Star,
   Plus,
+  Minus,
+  Trash2,
+  X,
+  CheckCircle2,
 } from 'lucide-react';
 
+const PRODUCTS = [
+  { id: 'rm-1', img: 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798614599/showcasehub/assets/rationmart/deal1.jpg', name: 'Ashirvaad Shudh Chakki Atta', qty: '10 kg', priceNum: 405, price: '₹405', mrp: '₹490', off: '17% OFF' },
+  { id: 'rm-2', img: 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798614599/showcasehub/assets/rationmart/deal2.jpg', name: 'Fortune Mustard Oil', qty: '1 L', priceNum: 135, price: '₹135', mrp: '₹168', off: '20% OFF' },
+  { id: 'rm-3', img: 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798614599/showcasehub/assets/rationmart/deal3.jpg', name: 'Tata Salt', qty: '1 kg', priceNum: 24, price: '₹24', mrp: '₹28', off: '14% OFF' },
+  { id: 'rm-4', img: 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798614600/showcasehub/assets/rationmart/deal4.jpg', name: 'Fresh Potato', qty: '2 kg', priceNum: 45, price: '₹45', mrp: '₹65', off: '30% OFF' },
+  { id: 'rm-5', img: 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798614599/showcasehub/assets/rationmart/deal5.jpg', name: 'Premium Toor Dal', qty: '1 kg', priceNum: 140, price: '₹140', mrp: '₹180', off: '22% OFF' },
+  { id: 'rm-6', img: 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798622832/showcasehub/assets/ration-pack/04-kit.jpg', name: 'Smart Monthly Ration Kit', qty: 'Combo Pack', priceNum: 1999, price: '₹1,999', mrp: '₹2,499', off: '20% OFF' },
+];
+
 export default function RationMartSite({ business }) {
-  const [cart, setCart] = useState(2);
+  const [cartItems, setCartItems] = useState([
+    { ...PRODUCTS[0], count: 1 },
+    { ...PRODUCTS[1], count: 1 },
+  ]);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [orderPlaced, setOrderPlaced] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+
   const { content, colors, slug } = business;
   const green = colors?.primary || '#059669';
+
+  const cartCount = cartItems.reduce((sum, i) => sum + i.count, 0);
+  const cartTotal = cartItems.reduce((sum, i) => sum + i.priceNum * i.count, 0);
+
+  const addToCart = (item) => {
+    setOrderPlaced(false);
+    setCartItems((prev) => {
+      const exists = prev.find((p) => p.id === item.id);
+      if (exists) return prev.map((p) => (p.id === item.id ? { ...p, count: p.count + 1 } : p));
+      return [...prev, { ...item, count: 1 }];
+    });
+  };
+
+  const updateQty = (id, delta) => {
+    setCartItems((prev) =>
+      prev
+        .map((p) => (p.id === id ? { ...p, count: p.count + delta } : p))
+        .filter((p) => p.count > 0)
+    );
+  };
+
+  const removeItem = (id) => {
+    setCartItems((prev) => prev.filter((p) => p.id !== id));
+  };
+
+  const searchResults = searchQuery.trim()
+    ? PRODUCTS.filter((p) => p.name.toLowerCase().includes(searchQuery.trim().toLowerCase()))
+    : [];
 
   const isVisible = (id) => {
     const sec = business.sections?.find((s) => s.id === id);
@@ -55,17 +103,65 @@ export default function RationMartSite({ business }) {
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
-              placeholder="Search groceries, atta, oil, vegetables, daily ration..."
-              className="w-full rounded-full border border-slate-200 bg-slate-50 py-2 pl-9 pr-4 text-xs outline-none focus:border-emerald-500"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search groceries, atta, oil, dal, potato..."
+              className="w-full rounded-full border border-slate-200 bg-slate-50 py-2 pl-9 pr-8 text-xs outline-none focus:border-emerald-500 focus:bg-white"
             />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+
+            {/* Live Search Results Dropdown */}
+            {searchQuery.trim() && (
+              <div className="absolute left-0 right-0 top-11 z-50 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+                {searchResults.length === 0 ? (
+                  <p className="p-4 text-center text-xs text-slate-500">
+                    No products found for “{searchQuery}”
+                  </p>
+                ) : (
+                  <div className="max-h-72 overflow-y-auto divide-y divide-slate-100">
+                    {searchResults.map((item) => (
+                      <div key={item.id} className="flex items-center justify-between gap-3 p-3 hover:bg-emerald-50/50">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <img src={item.img} alt={item.name} className="h-10 w-10 rounded-lg border border-slate-100 object-contain bg-white" />
+                          <div className="min-w-0">
+                            <p className="truncate text-xs font-bold text-slate-900">{item.name}</p>
+                            <p className="text-[11px] text-slate-500">{item.qty} • <strong className="text-slate-900">{item.price}</strong></p>
+                          </div>
+                        </div>
+                        <button
+                          onClick={() => {
+                            addToCart(item);
+                            setCartOpen(true);
+                          }}
+                          style={{ backgroundColor: green }}
+                          className="shrink-0 rounded-lg px-2.5 py-1 text-[11px] font-bold text-white"
+                        >
+                          + Add
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="flex items-center gap-3">
-            <button className="relative inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-bold">
+            <button
+              onClick={() => setCartOpen(true)}
+              className="relative inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold transition hover:border-emerald-500"
+            >
               <ShoppingCart className="h-4 w-4" style={{ color: green }} />
               <span>Cart</span>
-              <span className="flex h-4 w-4 items-center justify-center rounded-full bg-amber-400 text-[10px] font-bold text-slate-950">
-                {cart}
+              <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-amber-400 px-1 text-[10px] font-bold text-slate-950">
+                {cartCount}
               </span>
             </button>
             <button
@@ -99,7 +195,7 @@ export default function RationMartSite({ business }) {
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'radial-gradient(ellipse at center, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.88) 42%, rgba(236,253,245,0.35) 100%)',
+                'radial-gradient(ellipse 48% 72% at center, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.38) 58%, rgba(255,255,255,0.0) 100%)',
             }}
           />
           <div className="relative z-10 mx-auto max-w-4xl px-4 py-16 text-center sm:py-24">
@@ -175,7 +271,10 @@ export default function RationMartSite({ business }) {
                 <h3 className="mt-3 text-lg font-extrabold">Smart Monthly Ration Kit</h3>
                 <p className="mt-1 text-xs text-slate-500">Atta 10kg, Rice 5kg, Dal 3kg, Cooking Oil 2L, Spices & Sugar.</p>
                 <button
-                  onClick={() => setCart((c) => c + 1)}
+                  onClick={() => {
+                    addToCart(PRODUCTS[5]);
+                    setCartOpen(true);
+                  }}
                   style={{ backgroundColor: green }}
                   className="mt-5 rounded-lg px-4 py-2 text-xs font-bold text-white"
                 >
@@ -202,14 +301,8 @@ export default function RationMartSite({ business }) {
         <section id="deals" className="mx-auto max-w-6xl px-4 py-14">
           <h2 className="text-center text-2xl font-extrabold">Super Saving Deals of the Day</h2>
           <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {[
-              { img: 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798614599/showcasehub/assets/rationmart/deal1.jpg', name: 'Ashirvaad Shudh Chakki Atta', qty: '10 kg', price: '₹405', mrp: '₹490', off: '17% OFF' },
-              { img: 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798614599/showcasehub/assets/rationmart/deal2.jpg', name: 'Fortune Mustard Oil', qty: '1 L', price: '₹135', mrp: '₹168', off: '20% OFF' },
-              { img: 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798614599/showcasehub/assets/rationmart/deal3.jpg', name: 'Tata Salt', qty: '1 kg', price: '₹24', mrp: '₹28', off: '14% OFF' },
-              { img: 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798614600/showcasehub/assets/rationmart/deal4.jpg', name: 'Fresh Potato', qty: '2 kg', price: '₹45', mrp: '₹65', off: '30% OFF' },
-              { img: 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798614599/showcasehub/assets/rationmart/deal5.jpg', name: 'Premium Toor Dal', qty: '1 kg', price: '₹140', mrp: '₹180', off: '22% OFF' },
-            ].map((item) => (
-              <div key={item.name} className="flex flex-col rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm transition hover:shadow-md">
+            {PRODUCTS.slice(0, 5).map((item) => (
+              <div key={item.id} className="flex flex-col rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm transition hover:shadow-md">
                 <span style={{ backgroundColor: green }} className="w-fit rounded px-2 py-0.5 text-[10px] font-bold text-white">
                   {item.off}
                 </span>
@@ -224,9 +317,9 @@ export default function RationMartSite({ business }) {
                     <span className="text-[11px] text-slate-400 line-through">{item.mrp}</span>
                   </div>
                   <button
-                    onClick={() => setCart((c) => c + 1)}
+                    onClick={() => addToCart(item)}
                     style={{ backgroundColor: green }}
-                    className="flex h-7 w-7 items-center justify-center rounded-lg text-white"
+                    className="flex h-7 w-7 items-center justify-center rounded-lg text-white transition hover:scale-105"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -337,6 +430,91 @@ export default function RationMartSite({ business }) {
           {content.footerText}
         </div>
       </footer>
+
+      {/* Slide-out Cart Drawer */}
+      {cartOpen && (
+        <div className="fixed inset-0 z-[9995] flex justify-end">
+          <div
+            className="fixed inset-0 bg-black/45 backdrop-blur-[1px]"
+            onClick={() => setCartOpen(false)}
+          />
+          <aside className="relative z-10 flex h-full w-full max-w-sm flex-col bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+              <div className="flex items-center gap-2">
+                <ShoppingCart className="h-5 w-5" style={{ color: green }} />
+                <h3 className="text-base font-extrabold text-slate-900">Your Cart ({cartCount})</h3>
+              </div>
+              <button
+                onClick={() => setCartOpen(false)}
+                className="rounded-lg p-1 text-slate-500 hover:bg-slate-100"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-5 space-y-3">
+              {orderPlaced ? (
+                <div className="flex flex-col items-center justify-center py-16 text-center">
+                  <CheckCircle2 className="h-14 w-14 text-emerald-500" />
+                  <h4 className="mt-3 text-lg font-extrabold text-slate-900">Order Placed!</h4>
+                  <p className="mt-1 text-xs text-slate-500">Your fresh groceries will arrive in 30 minutes.</p>
+                </div>
+              ) : cartItems.length === 0 ? (
+                <div className="py-16 text-center text-sm text-slate-500">
+                  Your cart is empty. Add groceries from deals or search above!
+                </div>
+              ) : (
+                cartItems.map((item) => (
+                  <div key={item.id} className="flex items-center gap-3 rounded-xl border border-slate-200 p-3">
+                    <img src={item.img} alt={item.name} className="h-14 w-14 rounded-lg bg-slate-50 object-contain" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-bold text-slate-900">{item.name}</p>
+                      <p className="text-[11px] text-slate-500">{item.qty}</p>
+                      <p className="mt-0.5 text-xs font-extrabold text-slate-900">₹{item.priceNum * item.count}</p>
+                    </div>
+                    <div className="flex flex-col items-end gap-1.5">
+                      <button onClick={() => removeItem(item.id)} className="text-rose-400 hover:text-rose-600">
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                      <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-1 py-0.5">
+                        <button onClick={() => updateQty(item.id, -1)} className="p-0.5 text-slate-700 hover:text-black">
+                          <Minus className="h-3 w-3" />
+                        </button>
+                        <span className="min-w-[16px] text-center text-xs font-bold">{item.count}</span>
+                        <button onClick={() => updateQty(item.id, 1)} className="p-0.5 text-slate-700 hover:text-black">
+                          <Plus className="h-3 w-3" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {!orderPlaced && cartItems.length > 0 && (
+              <div className="border-t border-slate-200 bg-slate-50 p-5 space-y-3">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="font-medium text-slate-600">Subtotal</span>
+                  <span className="text-lg font-extrabold text-slate-900">₹{cartTotal}</span>
+                </div>
+                <p className="text-[11px] text-emerald-700 font-semibold">
+                  {cartTotal >= 499 ? '✓ Free 30-Min Delivery Unlocked!' : `Add ₹${499 - cartTotal} more for free delivery`}
+                </p>
+                <button
+                  onClick={() => {
+                    setOrderPlaced(true);
+                    setCartItems([]);
+                  }}
+                  style={{ backgroundColor: green }}
+                  className="w-full rounded-xl py-3 text-xs font-bold text-white shadow hover:brightness-110"
+                >
+                  Place Order • ₹{cartTotal}
+                </button>
+              </div>
+            )}
+          </aside>
+        </div>
+      )}
     </div>
   );
 }

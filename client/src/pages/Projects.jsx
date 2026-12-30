@@ -42,7 +42,7 @@ export default function Projects() {
   };
 
   return (
-    <div className="relative overflow-hidden bg-[#F8FAFC]">
+    <div className="relative overflow-hidden bg-slate-100">
       <div
         className="text-white"
         style={{
