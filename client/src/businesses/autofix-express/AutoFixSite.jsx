@@ -91,6 +91,11 @@ export default function AutoFixSite({ business }) {
                 {content.heroHeading}
               </h1>
               <p className="mt-4 max-w-md text-sm text-slate-300">{content.heroDescription}</p>
+              <img
+                src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798613725/showcasehub/assets/autofix-express/hero.jpg'}
+                alt="AutoFix Workshop"
+                className="mt-6 h-56 w-full rounded-xl border border-white/10 object-cover shadow-2xl sm:h-72 lg:hidden"
+              />
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href="#packages"
@@ -106,7 +111,7 @@ export default function AutoFixSite({ business }) {
                   {content.heroSecondaryCta || 'Check Prices'}
                 </a>
               </div>
-              <div className="mt-8 flex flex-wrap items-center gap-4 text-[11px] text-slate-300">
+              <div className="mt-7 flex flex-wrap items-center gap-4 text-[11px] text-slate-300 lg:mt-8">
                 <span className="flex items-center gap-1">
                   <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> 4.8/5 Rated (11k+ Reviews)
                 </span>
@@ -118,11 +123,6 @@ export default function AutoFixSite({ business }) {
                 </span>
               </div>
             </div>
-            <img
-              src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798613725/showcasehub/assets/autofix-express/hero.jpg'}
-              alt="AutoFix Workshop"
-              className="mt-8 h-56 w-full rounded-xl border border-white/10 object-cover shadow-2xl sm:h-72 lg:hidden"
-            />
           </div>
         </section>
       )}

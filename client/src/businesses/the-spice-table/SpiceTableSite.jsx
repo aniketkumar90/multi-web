@@ -133,7 +133,8 @@ export default function SpiceTableSite({ business }) {
               <p className="mt-4 max-w-md text-sm leading-relaxed text-stone-300">
                 {content.heroDescription}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <img src={content.heroImage || U.hero} alt="Chef Plating" className="mt-6 h-60 w-full rounded-xl object-cover shadow-xl lg:hidden" />
+              <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
                 <a
                   href="#reserve"
                   style={{ backgroundColor: amber }}
@@ -148,12 +149,11 @@ export default function SpiceTableSite({ business }) {
                   {content.heroSecondaryCta || 'Explore Our Menu'}
                 </a>
               </div>
-              <div className="mt-9 flex items-center gap-2 text-xs text-stone-300">
+              <div className="mt-8 flex items-center gap-2 text-xs text-stone-300 lg:mt-9">
                 <Award className="h-4 w-4" style={{ color: amber }} />
                 <span>{content.bannerStat || 'Awarded Best Fine Dining 2024–2026'}</span>
               </div>
             </div>
-            <img src={content.heroImage || U.hero} alt="Chef Plating" className="mt-8 h-60 w-full rounded-xl object-cover shadow-xl lg:hidden" />
           </div>
         </section>
       )}

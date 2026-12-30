@@ -121,7 +121,15 @@ export default function ApexAthleticSite({ business, pageSlug }) {
               <p className="mt-5 max-w-md text-sm leading-relaxed text-stone-300 sm:text-base">
                 {content.heroDescription}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              {/* Mobile / Tablet hero image above buttons */}
+              <div className="mt-6 overflow-hidden rounded-xl border border-white/10 shadow-2xl lg:hidden">
+                <img
+                  src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798613723/showcasehub/assets/apex-athletic/hero.jpg'}
+                  alt="Apex Athletic Club"
+                  className="h-64 w-full object-cover object-top sm:h-80"
+                />
+              </div>
+              <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
                 <a
                   href="#memberships"
                   style={{ backgroundColor: gold, color: dark }}
@@ -137,18 +145,10 @@ export default function ApexAthleticSite({ business, pageSlug }) {
                   {content.heroSecondaryCta || 'Explore the Club'}
                 </a>
               </div>
-              <div className="mt-10 flex items-center gap-2 text-xs text-stone-300">
+              <div className="mt-8 flex items-center gap-2 text-xs text-stone-300 lg:mt-10">
                 <Users className="h-4 w-4" style={{ color: gold }} />
                 <span>{content.bannerStat || 'Join 3,200+ Next-Gen Members'}</span>
               </div>
-            </div>
-            {/* Mobile / Tablet hero image below text */}
-            <div className="mt-8 overflow-hidden rounded-xl border border-white/10 shadow-2xl lg:hidden">
-              <img
-                src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798613723/showcasehub/assets/apex-athletic/hero.jpg'}
-                alt="Apex Athletic Club"
-                className="h-64 w-full object-cover object-top sm:h-80"
-              />
             </div>
           </div>
         </section>

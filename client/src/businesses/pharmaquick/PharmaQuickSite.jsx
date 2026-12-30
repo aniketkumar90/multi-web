@@ -122,7 +122,12 @@ export default function PharmaQuickSite({ business }) {
               <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-700 sm:text-base">
                 {content.heroDescription}
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <img
+                src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798613733/showcasehub/assets/pharmaquick/hero.jpg'}
+                alt="PharmaQuick Pharmacist"
+                className="mt-6 h-60 w-full rounded-2xl object-cover shadow-lg sm:h-72 lg:hidden"
+              />
+              <div className="mt-6 flex flex-wrap gap-3 lg:mt-7">
                 <a
                   href="#prescription"
                   style={{ backgroundColor: teal }}
@@ -138,15 +143,10 @@ export default function PharmaQuickSite({ business }) {
                   {content.heroSecondaryCta || 'Browse Medicines'}
                 </a>
               </div>
-              <p className="mt-7 text-xs font-semibold text-slate-700">
+              <p className="mt-6 text-xs font-semibold text-slate-700 lg:mt-7">
                 ✓ {content.bannerStat}
               </p>
             </div>
-            <img
-              src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798613733/showcasehub/assets/pharmaquick/hero.jpg'}
-              alt="PharmaQuick Pharmacist"
-              className="mt-8 h-60 w-full rounded-2xl object-cover shadow-lg sm:h-72 lg:hidden"
-            />
           </div>
         </section>
       )}

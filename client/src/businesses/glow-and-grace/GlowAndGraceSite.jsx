@@ -79,7 +79,12 @@ export default function GlowAndGraceSite({ business }) {
               <p className="mt-5 max-w-md text-sm leading-relaxed text-stone-200 sm:text-base">
                 {content.heroDescription}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <img
+                src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798624288/showcasehub/assets/glow-and-grace/hero-final.jpg'}
+                alt="Glow & Grace Spa"
+                className="mt-6 h-60 w-full rounded-xl object-cover object-center shadow-xl sm:h-72 lg:hidden"
+              />
+              <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
                 <a
                   href="#booking"
                   style={{ backgroundColor: goldTan }}
@@ -95,11 +100,6 @@ export default function GlowAndGraceSite({ business }) {
                 </a>
               </div>
             </div>
-            <img
-              src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798624288/showcasehub/assets/glow-and-grace/hero-final.jpg'}
-              alt="Glow & Grace Spa"
-              className="mt-8 h-60 w-full rounded-xl object-cover object-center shadow-xl sm:h-72 lg:hidden"
-            />
           </div>
           <div className="absolute -bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-full border border-stone-200 bg-white px-5 py-1.5 text-xs font-semibold text-stone-800 shadow-md whitespace-nowrap">
             <span className="text-amber-500">★</span> {content.bannerStat || 'Rated 4.9/5 by 2,560+ Happy Guests'}

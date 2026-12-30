@@ -102,7 +102,12 @@ export default function BrewAndBloomSite({ business }) {
               <p className="mt-5 max-w-md text-sm leading-relaxed text-stone-200 sm:text-base">
                 {content.heroDescription}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <img
+                src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798613727/showcasehub/assets/brew-and-bloom/hero.jpg'}
+                alt="Brew & Bloom Barista"
+                className="mt-6 h-60 w-full rounded-xl object-cover shadow-2xl sm:h-72 lg:hidden"
+              />
+              <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
                 <a
                   href="#menu"
                   className="rounded-md bg-white px-6 py-3 text-xs font-bold text-stone-900 shadow-lg transition hover:bg-stone-100"
@@ -116,7 +121,7 @@ export default function BrewAndBloomSite({ business }) {
                   {content.heroSecondaryCta || 'Explore Seasonal Menu'}
                 </a>
               </div>
-              <div className="mt-9 flex flex-wrap items-center gap-5 text-xs text-stone-200">
+              <div className="mt-7 flex flex-wrap items-center gap-5 text-xs text-stone-200 lg:mt-9">
                 <span className="flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5" /> {content.hours}
                 </span>
@@ -125,11 +130,6 @@ export default function BrewAndBloomSite({ business }) {
                 </span>
               </div>
             </div>
-            <img
-              src={content.heroImage || 'https://res.cloudinary.com/dbwurlw7/image/upload/v1798613727/showcasehub/assets/brew-and-bloom/hero.jpg'}
-              alt="Brew & Bloom Barista"
-              className="mt-8 h-60 w-full rounded-xl object-cover shadow-2xl sm:h-72 lg:hidden"
-            />
           </div>
         </section>
       )}

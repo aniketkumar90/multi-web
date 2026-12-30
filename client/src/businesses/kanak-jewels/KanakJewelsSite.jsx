@@ -160,7 +160,8 @@ export default function KanakJewelsSite({ business }) {
               <p className="mt-4 max-w-md text-sm leading-relaxed text-stone-300">
                 {content.heroDescription}
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <img src={content.heroImage || U.hero} alt="Kanak Jewels" className="mt-6 h-64 w-full rounded-xl object-cover object-top shadow-xl lg:hidden" />
+              <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
                 <a
                   href="#featured"
                   style={{ backgroundColor: gold, color: dark }}
@@ -176,7 +177,6 @@ export default function KanakJewelsSite({ business }) {
                 </button>
               </div>
             </div>
-            <img src={content.heroImage || U.hero} alt="Kanak Jewels" className="mt-8 h-64 w-full rounded-xl object-cover object-top shadow-xl lg:hidden" />
           </div>
         </section>
       )}
