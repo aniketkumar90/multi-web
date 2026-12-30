@@ -770,16 +770,8 @@ export default function BannerEditor() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 text-xs">
-            <label className="space-y-1.5">
-              <span className="text-slate-300">Section Eyebrow</span>
-              <input
-                value={featuresSec.eyebrow || ''}
-                onChange={(e) => updateFeaturesField('eyebrow', e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2 text-white outline-none focus:border-indigo-500"
-              />
-            </label>
-            <label className="space-y-1.5">
+          <div className="text-xs">
+            <label className="block space-y-1.5 max-w-xl">
               <span className="text-slate-300">Section Heading</span>
               <input
                 value={featuresSec.heading || ''}

@@ -345,10 +345,7 @@ export default function Home() {
       <section className="border-t border-slate-200 bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
-              {heroConfig.featuresSection?.eyebrow || 'Built for Client Presentations'}
-            </p>
-            <h2 className="mt-2 text-3xl font-extrabold text-slate-900">
+            <h2 className="text-3xl font-extrabold text-slate-900">
               {heroConfig.featuresSection?.heading || 'Everything You Need to Demo Multiple Brands'}
             </h2>
           </div>
