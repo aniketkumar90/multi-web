@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Layers, Menu, X } from 'lucide-react';
+import { usePlatform } from '../../context/PlatformContext';
 
 export default function ShowcaseNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  const { leadFormConfig, openDemoModal } = usePlatform();
 
   const navLinks = [
     { label: 'Home', to: '/' },
@@ -50,18 +52,36 @@ export default function ShowcaseNavbar() {
 
         {/* Right Action Buttons */}
         <div className="hidden md:flex items-center gap-2.5">
-          <Link
-            to="/contact"
-            className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 shadow-sm transition hover:bg-slate-50"
-          >
-            Book a Demo
-          </Link>
-          <Link
-            to="/projects"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white shadow-md shadow-orange-500/25 transition hover:bg-orange-600"
-          >
-            Explore Sites
-          </Link>
+          {leadFormConfig.enabled && leadFormConfig.triggers?.navDemo ? (
+            <button
+              onClick={() => openDemoModal('Navbar Book a Demo')}
+              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 shadow-sm transition hover:bg-slate-50"
+            >
+              Book a Demo
+            </button>
+          ) : (
+            <Link
+              to="/contact"
+              className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 shadow-sm transition hover:bg-slate-50"
+            >
+              Book a Demo
+            </Link>
+          )}
+          {leadFormConfig.enabled && leadFormConfig.triggers?.navExplore ? (
+            <button
+              onClick={() => openDemoModal('Navbar Explore Sites')}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white shadow-md shadow-orange-500/25 transition hover:bg-orange-600"
+            >
+              Explore Sites
+            </button>
+          ) : (
+            <Link
+              to="/projects"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white shadow-md shadow-orange-500/25 transition hover:bg-orange-600"
+            >
+              Explore Sites
+            </Link>
+          )}
         </div>
 
         {/* Mobile menu button */}
@@ -88,13 +108,25 @@ export default function ShowcaseNavbar() {
             </Link>
           ))}
           <div className="pt-2 flex flex-col gap-2">
-            <Link
-              to="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-xl border border-slate-200 py-2.5 text-center text-sm font-bold text-slate-800"
-            >
-              Book a Demo
-            </Link>
+            {leadFormConfig.enabled && leadFormConfig.triggers?.navDemo ? (
+              <button
+                onClick={() => {
+                  setMobileOpen(false);
+                  openDemoModal('Mobile Navbar Book a Demo');
+                }}
+                className="rounded-xl border border-slate-200 py-2.5 text-center text-sm font-bold text-slate-800"
+              >
+                Book a Demo
+              </button>
+            ) : (
+              <Link
+                to="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-xl border border-slate-200 py-2.5 text-center text-sm font-bold text-slate-800"
+              >
+                Book a Demo
+              </Link>
+            )}
             <Link
               to="/projects"
               onClick={() => setMobileOpen(false)}

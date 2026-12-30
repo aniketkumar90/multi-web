@@ -4,16 +4,12 @@ import {
   ArrowRight,
   Play,
   Star,
-  Layers,
-  Maximize2,
-  MonitorSmartphone,
-  ShieldCheck,
 } from 'lucide-react';
 import { usePlatform } from '../context/PlatformContext';
 import BusinessCard from '../components/showcase/BusinessCard';
 
 export default function Home() {
-  const { businesses, heroConfig } = usePlatform();
+  const { businesses, heroConfig, leadFormConfig, openDemoModal } = usePlatform();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeSlide, setActiveSlide] = useState(0);
 
@@ -123,8 +119,8 @@ export default function Home() {
           {/* Right Interactive 3D Stacked Card Carousel (Smooth Continuous Glide) */}
           {heroConfig.showCarousel && carouselPool.length > 0 && (
             <div
-              className="relative order-2 flex items-center justify-center lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1"
-              style={{ minHeight: `${Math.max(310, centerH + 24)}px` }}
+              className="hero-carousel-wrap relative order-2 flex items-center justify-center lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1"
+              style={{ minHeight: `${Math.max(300, centerH + 24)}px` }}
             >
               {carouselPool.map((item, idx) => {
                 let offset = idx - centerIdx;
@@ -142,12 +138,12 @@ export default function Home() {
                 const transform = isCenter
                   ? 'translate3d(0, 0, 0) scale(1)'
                   : isLeft
-                    ? 'translate3d(-52%, 0, 0) scale(0.8)'
+                    ? 'translate3d(calc(var(--hero-shift) * -1), 0, 0) scale(var(--hero-side-scale))'
                     : isRight
-                      ? 'translate3d(52%, 0, 0) scale(0.8)'
+                      ? 'translate3d(var(--hero-shift), 0, 0) scale(var(--hero-side-scale))'
                       : offset < -1
-                        ? 'translate3d(-34%, 0, 0) scale(0.64)'
-                        : 'translate3d(34%, 0, 0) scale(0.64)';
+                        ? 'translate3d(-24%, 0, 0) scale(0.62)'
+                        : 'translate3d(24%, 0, 0) scale(0.62)';
 
                 const opacity = isCenter ? 1 : isLeft || isRight ? sideOpacity : 0;
                 const zIndex = isCenter ? 30 : isLeft || isRight ? 20 : 10;
@@ -161,6 +157,7 @@ export default function Home() {
                     style={{
                       height: `${centerH}px`,
                       width: `${centerW}px`,
+                      maxWidth: 'var(--hero-max-w)',
                       transform,
                       opacity,
                       zIndex,
@@ -169,7 +166,7 @@ export default function Home() {
                         'transform 750ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease, box-shadow 600ms ease',
                       willChange: 'transform, opacity',
                     }}
-                    className={`absolute max-w-[76vw] overflow-hidden rounded-3xl bg-slate-900 ${
+                    className={`absolute overflow-hidden rounded-3xl bg-slate-900 ${
                       isCenter
                         ? 'border border-white/40 shadow-[0_30px_70px_rgba(0,0,0,0.42)]'
                         : 'cursor-pointer border border-white/25 shadow-2xl hover:!opacity-100'
@@ -233,21 +230,43 @@ export default function Home() {
           {heroConfig.showActions && (
             <div className="order-3 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
               <div className="flex flex-wrap items-center gap-3.5">
-                <Link
-                  to="/projects"
-                  style={{ backgroundColor: heroConfig.primaryBtnColor }}
-                  className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-white shadow-xl transition hover:brightness-110"
-                >
-                  {heroConfig.primaryBtnText}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-slate-950/90 px-6 py-3.5 text-sm font-bold text-white shadow-xl transition hover:bg-slate-900"
-                >
-                  <Play className="h-3.5 w-3.5 fill-current" />
-                  {heroConfig.secondaryBtnText}
-                </Link>
+                {leadFormConfig.enabled && leadFormConfig.triggers?.heroPrimary ? (
+                  <button
+                    onClick={() => openDemoModal(heroConfig.primaryBtnText || 'Hero Primary Button')}
+                    style={{ backgroundColor: heroConfig.primaryBtnColor }}
+                    className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-white shadow-xl transition hover:brightness-110"
+                  >
+                    {heroConfig.primaryBtnText}
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                ) : (
+                  <Link
+                    to="/projects"
+                    style={{ backgroundColor: heroConfig.primaryBtnColor }}
+                    className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-white shadow-xl transition hover:brightness-110"
+                  >
+                    {heroConfig.primaryBtnText}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                )}
+
+                {leadFormConfig.enabled && leadFormConfig.triggers?.heroSecondary ? (
+                  <button
+                    onClick={() => openDemoModal(heroConfig.secondaryBtnText || 'Hero Book a Demo')}
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-slate-950/90 px-6 py-3.5 text-sm font-bold text-white shadow-xl transition hover:bg-slate-900"
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                    {heroConfig.secondaryBtnText}
+                  </button>
+                ) : (
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-slate-950/90 px-6 py-3.5 text-sm font-bold text-white shadow-xl transition hover:bg-slate-900"
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                    {heroConfig.secondaryBtnText}
+                  </Link>
+                )}
               </div>
 
               {/* Trust Avatar Chips + Rating */}
@@ -322,50 +341,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Features Strip */}
+      {/* Features Strip (Icons removed — Admin Image Upload Controlled via /admin/banner) */}
       <section className="border-t border-slate-200 bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <p className="text-xs font-bold uppercase tracking-widest text-orange-500">
-              Built for Client Presentations
+              {heroConfig.featuresSection?.eyebrow || 'Built for Client Presentations'}
             </p>
             <h2 className="mt-2 text-3xl font-extrabold text-slate-900">
-              Everything You Need to Demo Multiple Brands
+              {heroConfig.featuresSection?.heading || 'Everything You Need to Demo Multiple Brands'}
             </h2>
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                icon: Layers,
-                title: 'Independent Identities',
-                desc: 'Every business keeps its own navbar, hero, typography, palette, and footer.',
-              },
-              {
-                icon: Maximize2,
-                title: 'Distraction-Free Full View',
-                desc: 'Hide the showcase toolbar so clients browse as if on a live domain.',
-              },
-              {
-                icon: MonitorSmartphone,
-                title: 'Live Device Switcher',
-                desc: 'Preview real Desktop, Tablet (768px), and Mobile (390px) viewports.',
-              },
-              {
-                icon: ShieldCheck,
-                title: 'All-Sections Admin CMS',
-                desc: 'Select any project, edit sections, and upload images straight to Cloudinary.',
-              },
-            ].map(({ icon: Icon, title, desc }) => (
+            {(heroConfig.featuresSection?.items || []).map((item, idx) => (
               <div
-                key={title}
+                key={idx}
                 className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-600">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 text-base font-bold text-slate-900">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{desc}</p>
+                {item.image && (
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="mb-4 h-14 w-14 rounded-xl border border-slate-200 bg-white object-cover shadow-sm"
+                  />
+                )}
+                <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
               </div>
             ))}
           </div>

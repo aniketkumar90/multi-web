@@ -4,6 +4,8 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import multer from 'multer';
 import Business from './models/Business.js';
+import Lead from './models/Lead.js';
+import Setting from './models/Setting.js';
 import cloudinary, { isCloudinaryConfigured } from './config/cloudinary.js';
 
 dotenv.config();
@@ -108,6 +110,78 @@ app.put('/api/businesses/:id', async (req, res) => {
 app.delete('/api/businesses/:id', async (req, res) => {
   await Business.findByIdAndDelete(req.params.id);
   res.json({ deleted: true });
+});
+
+// Leads CRUD
+app.get('/api/leads', async (_req, res) => {
+  try {
+    const list = await Lead.find().sort({ createdAt: -1 });
+    res.json(list);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/leads', async (req, res) => {
+  try {
+    const { name, email, phone, businessType, message, sourceButton } = req.body || {};
+    if (!name || !email) {
+      return res.status(400).json({ error: 'Name and email are required' });
+    }
+    const created = await Lead.create({
+      name,
+      email,
+      phone: phone || '',
+      businessType: businessType || '',
+      message: message || '',
+      sourceButton: sourceButton || 'Book a Demo',
+    });
+    res.status(201).json(created);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.put('/api/leads/:id', async (req, res) => {
+  try {
+    const updated = await Lead.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    if (!updated) return res.status(404).json({ error: 'Lead not found' });
+    res.json(updated);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/leads/:id', async (req, res) => {
+  try {
+    await Lead.findByIdAndDelete(req.params.id);
+    res.json({ deleted: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Generic Settings (e.g. lead-form config)
+app.get('/api/settings/:key', async (req, res) => {
+  try {
+    const doc = await Setting.findOne({ key: req.params.key });
+    res.json(doc ? doc.value : null);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.put('/api/settings/:key', async (req, res) => {
+  try {
+    const doc = await Setting.findOneAndUpdate(
+      { key: req.params.key },
+      { value: req.body },
+      { upsert: true, new: true }
+    );
+    res.json(doc.value);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 mongoose

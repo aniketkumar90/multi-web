@@ -40,3 +40,23 @@
 .animate-fadeIn {
   animation: fadeIn 0.35s ease-out forwards;
 }
+
+.hero-carousel-wrap {
+  --hero-shift: 35%;
+  --hero-max-w: 58vw;
+  --hero-side-scale: 0.78;
+}
+@media (min-width: 640px) {
+  .hero-carousel-wrap {
+    --hero-shift: 46%;
+    --hero-max-w: 42vw;
+    --hero-side-scale: 0.8;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-carousel-wrap {
+    --hero-shift: 44%;
+    --hero-max-w: 360px;
+    --hero-side-scale: 0.8;
+  }
+}

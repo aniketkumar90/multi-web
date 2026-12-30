@@ -4,7 +4,7 @@ import { Layers } from 'lucide-react';
 import { usePlatform } from '../../context/PlatformContext';
 
 export default function ShowcaseFooter() {
-  const { businesses } = usePlatform();
+  const { businesses, leadFormConfig, openDemoModal } = usePlatform();
   const active = businesses.filter((b) => b.active).slice(0, 5);
 
   return (
@@ -58,7 +58,16 @@ export default function ShowcaseFooter() {
                 <Link to="/about" className="hover:text-white">About Platform</Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-white">Contact</Link>
+                {leadFormConfig.enabled && leadFormConfig.triggers?.footerCta ? (
+                  <button
+                    onClick={() => openDemoModal('Footer Contact / Demo')}
+                    className="hover:text-white"
+                  >
+                    Book a Demo
+                  </button>
+                ) : (
+                  <Link to="/contact" className="hover:text-white">Contact</Link>
+                )}
               </li>
             </ul>
           </div>

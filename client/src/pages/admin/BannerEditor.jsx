@@ -85,6 +85,69 @@ export default function BannerEditor() {
     }
   };
 
+  const defaultFeatureItems = [
+    { title: 'Independent Identities', desc: 'Every business keeps its own navbar, hero, typography, palette, and footer.', image: '' },
+    { title: 'Distraction-Free Full View', desc: 'Hide the showcase toolbar so clients browse as if on a live domain.', image: '' },
+    { title: 'Live Device Switcher', desc: 'Preview real Desktop, Tablet (768px), and Mobile (390px) viewports.', image: '' },
+    { title: 'All-Sections Admin CMS', desc: 'Select any project, edit sections, and upload images straight to Cloudinary.', image: '' },
+  ];
+
+  const featuresSec = heroConfig.featuresSection || {
+    eyebrow: 'Built for Client Presentations',
+    heading: 'Everything You Need to Demo Multiple Brands',
+    items: defaultFeatureItems,
+  };
+
+  const updateFeaturesField = (field, value) => {
+    updateHeroConfig({
+      featuresSection: {
+        ...featuresSec,
+        [field]: value,
+      },
+    });
+    flash();
+  };
+
+  const updateFeatureItem = (idx, field, value) => {
+    const items = [...(featuresSec.items || defaultFeatureItems)];
+    items[idx] = { ...items[idx], [field]: value };
+    updateHeroConfig({
+      featuresSection: {
+        ...featuresSec,
+        items,
+      },
+    });
+    flash();
+  };
+
+  const handleFeatureImageUpload = async (file, idx) => {
+    if (!file) return;
+    const key = `feature-${idx}`;
+    setUploadingSlot(key);
+    try {
+      const fd = new FormData();
+      fd.append('image', file);
+      fd.append('businessId', 'anyweb-features');
+      const res = await fetch(`${API_URL}/upload`, { method: 'POST', body: fd });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Upload failed');
+      updateFeatureItem(idx, 'image', data.url);
+      addMedia?.({
+        businessId: 'anyweb-features',
+        name: `Feature Card ${idx + 1}`,
+        url: data.url,
+        publicId: data.public_id,
+        section: 'home-features',
+      });
+    } catch {
+      const reader = new FileReader();
+      reader.onload = () => updateFeatureItem(idx, 'image', reader.result);
+      reader.readAsDataURL(file);
+    } finally {
+      setUploadingSlot(null);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -693,6 +756,107 @@ export default function BannerEditor() {
                 className="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2 text-white outline-none"
               />
             </div>
+          </div>
+        </div>
+
+        {/* 5. Features / Why Choose Us (4 Cards — No Icons, Image Upload) */}
+        <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-6 space-y-5 lg:col-span-2">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 className="text-sm font-bold text-white">Features Section (4 Cards — Image Upload)</h3>
+              <p className="text-xs text-slate-400">
+                Icons removed from homepage cards. Upload custom images for each card below.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 text-xs">
+            <label className="space-y-1.5">
+              <span className="text-slate-300">Section Eyebrow</span>
+              <input
+                value={featuresSec.eyebrow || ''}
+                onChange={(e) => updateFeaturesField('eyebrow', e.target.value)}
+                className="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2 text-white outline-none focus:border-indigo-500"
+              />
+            </label>
+            <label className="space-y-1.5">
+              <span className="text-slate-300">Section Heading</span>
+              <input
+                value={featuresSec.heading || ''}
+                onChange={(e) => updateFeaturesField('heading', e.target.value)}
+                className="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2 text-white outline-none focus:border-indigo-500"
+              />
+            </label>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+            {(featuresSec.items || defaultFeatureItems).map((item, idx) => {
+              const slotKey = `feature-${idx}`;
+              return (
+                <div
+                  key={idx}
+                  className="space-y-3 rounded-2xl border border-white/10 bg-slate-950/80 p-4"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-indigo-300">Card {idx + 1}</span>
+                    {item.image && (
+                      <button
+                        onClick={() => updateFeatureItem(idx, 'image', '')}
+                        className="text-[10px] font-semibold text-rose-300 hover:underline"
+                      >
+                        Remove Img
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2.5">
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-12 w-12 shrink-0 rounded-xl border border-white/15 bg-white object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-dashed border-white/20 bg-slate-900 text-[9px] text-slate-500">
+                        No Img
+                      </div>
+                    )}
+                    <label className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-dashed border-indigo-400/40 bg-indigo-500/10 px-2.5 py-2.5 text-[11px] font-semibold text-indigo-200 transition hover:bg-indigo-500/20">
+                      <Upload className="h-3.5 w-3.5" />
+                      <span>{uploadingSlot === slotKey ? 'Uploading...' : 'Upload'}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => handleFeatureImageUpload(e.target.files?.[0], idx)}
+                      />
+                    </label>
+                  </div>
+
+                  <input
+                    value={item.image || ''}
+                    onChange={(e) => updateFeatureItem(idx, 'image', e.target.value)}
+                    placeholder="Or paste Image URL..."
+                    className="w-full rounded-xl border border-white/10 bg-slate-900 px-3 py-1.5 text-[11px] text-white placeholder:text-slate-500 outline-none focus:border-indigo-500"
+                  />
+
+                  <input
+                    value={item.title || ''}
+                    onChange={(e) => updateFeatureItem(idx, 'title', e.target.value)}
+                    placeholder="Card title"
+                    className="w-full rounded-xl border border-white/10 bg-slate-900 px-3 py-1.5 text-white outline-none focus:border-indigo-500"
+                  />
+
+                  <textarea
+                    rows={2}
+                    value={item.desc || ''}
+                    onChange={(e) => updateFeatureItem(idx, 'desc', e.target.value)}
+                    placeholder="Short description"
+                    className="w-full rounded-xl border border-white/10 bg-slate-900 px-3 py-1.5 text-white outline-none focus:border-indigo-500"
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

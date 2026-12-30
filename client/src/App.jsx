@@ -18,6 +18,7 @@ import ContentEditor from './pages/admin/ContentEditor';
 import PageManager from './pages/admin/PageManager';
 import MediaLibrary from './pages/admin/MediaLibrary';
 import BannerEditor from './pages/admin/BannerEditor';
+import LeadsManager from './pages/admin/LeadsManager';
 
 import NotFound from './components/common/NotFound';
 
@@ -43,6 +44,7 @@ export default function App() {
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
             <Route path="banner" element={<BannerEditor />} />
+            <Route path="leads" element={<LeadsManager />} />
             <Route path="businesses" element={<BusinessManager />} />
             <Route path="content" element={<ContentEditor />} />
             <Route path="pages" element={<PageManager />} />
