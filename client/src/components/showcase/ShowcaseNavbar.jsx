@@ -1,0 +1,114 @@
+import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Layers, Menu, X, ShieldCheck } from 'lucide-react';
+import { usePlatform } from '../../context/PlatformContext';
+
+export default function ShowcaseNavbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+  const { adminUser } = usePlatform();
+
+  const navLinks = [
+    { label: 'Home', to: '/' },
+    { label: 'All Projects', to: '/projects' },
+    { label: 'About', to: '/about' },
+    { label: 'Contact', to: '/contact' },
+  ];
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Brand Logo */}
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 shadow-md shadow-orange-500/25">
+            <Layers className="h-5 w-5 text-white" />
+          </div>
+          <span className="text-xl font-extrabold tracking-tight text-slate-900">
+            Showcase<span className="text-orange-500">Hub</span>
+          </span>
+        </Link>
+
+        {/* Centered Desktop Nav */}
+        <nav className="hidden md:flex items-center gap-7">
+          {navLinks.map((link) => {
+            const active =
+              link.to === '/'
+                ? location.pathname === '/'
+                : location.pathname.startsWith(link.to);
+            return (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={`text-sm font-semibold transition-colors ${
+                  active
+                    ? 'text-teal-700'
+                    : 'text-slate-600 hover:text-slate-950'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Right Action Buttons */}
+        <div className="hidden md:flex items-center gap-2.5">
+          <Link
+            to="/contact"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-800 shadow-sm transition hover:bg-slate-50"
+          >
+            Book a Demo
+          </Link>
+          <Link
+            to={adminUser ? '/admin' : '/admin/login'}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white shadow-md shadow-orange-500/25 transition hover:bg-orange-600"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" />
+            {adminUser ? 'Dashboard' : 'Admin Login'}
+          </Link>
+        </div>
+
+        {/* Mobile menu button */}
+        <button
+          onClick={() => setMobileOpen((v) => !v)}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 md:hidden"
+          aria-label="Toggle Menu"
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="border-t border-slate-200 bg-white px-4 pb-5 pt-3 md:hidden space-y-1">
+          {navLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              onClick={() => setMobileOpen(false)}
+              className="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <div className="pt-2 flex flex-col gap-2">
+            <Link
+              to="/contact"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-xl border border-slate-200 py-2.5 text-center text-sm font-bold text-slate-800"
+            >
+              Book a Demo
+            </Link>
+            <Link
+              to={adminUser ? '/admin' : '/admin/login'}
+              onClick={() => setMobileOpen(false)}
+              className="rounded-xl bg-orange-500 py-2.5 text-center text-sm font-bold text-white"
+            >
+              {adminUser ? 'Dashboard' : 'Admin Login'}
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

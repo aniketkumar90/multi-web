@@ -1,0 +1,227 @@
+import React, { createContext, useContext, useState, useEffect } from 'react';
+import { initialBusinesses, initialMediaLibrary } from '../data/initialBusinesses';
+
+const PlatformContext = createContext(null);
+
+const STORAGE_KEY_BIZ = 'showcasehub_businesses_v9';
+const STORAGE_KEY_MEDIA = 'showcasehub_media_v5';
+const STORAGE_KEY_AUTH = 'showcasehub_admin_auth_v1';
+
+function sanitizeUrl(url) {
+  if (typeof url !== 'string') return url;
+  const idx = url.lastIndexOf('https://res.cloudinary.com/');
+  return idx > 0 ? url.slice(idx) : url;
+}
+
+function sanitizeBusinessList(list) {
+  return list.map((b) => ({
+    ...b,
+    thumbnail: sanitizeUrl(b.thumbnail),
+    referenceImage: sanitizeUrl(b.referenceImage),
+    content: b.content
+      ? {
+          ...b.content,
+          heroImage: sanitizeUrl(b.content.heroImage),
+          favicon: sanitizeUrl(b.content.favicon),
+        }
+      : b.content,
+  }));
+}
+
+export function PlatformProvider({ children }) {
+  const [businesses, setBusinesses] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_BIZ);
+      return sanitizeBusinessList(saved ? JSON.parse(saved) : initialBusinesses);
+    } catch {
+      return initialBusinesses;
+    }
+  });
+
+  const [mediaLibrary, setMediaLibrary] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_MEDIA);
+      return saved ? JSON.parse(saved) : initialMediaLibrary;
+    } catch {
+      return initialMediaLibrary;
+    }
+  });
+
+  const [adminUser, setAdminUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_AUTH);
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_BIZ, JSON.stringify(businesses));
+    } catch {
+      // Ignore quota errors in private browsing
+    }
+  }, [businesses]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_MEDIA, JSON.stringify(mediaLibrary));
+    } catch {
+      // Ignore quota errors
+    }
+  }, [mediaLibrary]);
+
+  useEffect(() => {
+    try {
+      if (adminUser) {
+        localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(adminUser));
+      } else {
+        localStorage.removeItem(STORAGE_KEY_AUTH);
+      }
+    } catch {
+      // Ignore
+    }
+  }, [adminUser]);
+
+  const login = (email, password) => {
+    // Demo secure credentials (wired to Express JWT in server/)
+    if (
+      email.trim().toLowerCase() === 'admin@showcasehub.com' &&
+      password === 'admin123'
+    ) {
+      const user = { name: 'Platform Admin', email: email.trim(), role: 'Super Admin' };
+      setAdminUser(user);
+      return { ok: true, user };
+    }
+    return { ok: false, error: 'Invalid email or password. Use admin@showcasehub.com / admin123' };
+  };
+
+  const logout = () => setAdminUser(null);
+
+  const getBusinessBySlug = (slug) =>
+    businesses.find((b) => b.slug.toLowerCase() === String(slug).toLowerCase());
+
+  const addBusiness = (bizData) => {
+    const newBiz = {
+      id: `biz-${Date.now()}`,
+      slug: bizData.slug || `business-${Date.now()}`,
+      componentKey: bizData.componentKey || 'apex-athletic',
+      name: bizData.name || 'New Business',
+      category: bizData.category || 'General',
+      shortDescription: bizData.shortDescription || 'Custom business website showcase.',
+      logoText: bizData.logoText || bizData.name || 'Brand',
+      logoSubtext: bizData.logoSubtext || 'Website',
+      thumbnail: bizData.thumbnail || '/assets/apex-athletic/thumb.jpg',
+      referenceImage: bizData.referenceImage || '',
+      featured: Boolean(bizData.featured),
+      active: bizData.active !== undefined ? bizData.active : true,
+      displayOrder: businesses.length + 1,
+      colors: bizData.colors || {
+        primary: '#6366F1',
+        secondary: '#0F172A',
+        accent: '#818CF8',
+        background: '#F8FAFC',
+        text: '#0F172A',
+      },
+      content: {
+        websiteTitle: `${bizData.name || 'New Business'} — Official Website`,
+        favicon: bizData.thumbnail || '',
+        heroHeading: bizData.heroHeading || `Welcome to ${bizData.name || 'Our Business'}`,
+        heroDescription: bizData.shortDescription || 'Discover our services and offerings.',
+        heroCtaText: 'Get Started',
+        heroCtaLink: '#contact',
+        heroSecondaryCta: 'Learn More',
+        heroImage: bizData.thumbnail || '/assets/apex-athletic/hero.jpg',
+        bannerStat: 'Trusted by Happy Clients',
+        navbarCta: 'Contact Us',
+        contactEmail: 'hello@example.com',
+        contactPhone: '+1 (555) 000-0000',
+        address: '123 Business Street, City',
+        hours: 'Mon–Fri: 9:00 AM – 6:00 PM',
+        footerText: `© 2026 ${bizData.name || 'New Business'}. All rights reserved.`,
+        socials: { instagram: '', twitter: '', facebook: '' },
+      },
+      pages: [
+        { id: `p-${Date.now()}-1`, title: 'Home', slug: '', enabled: true, order: 1 },
+        { id: `p-${Date.now()}-2`, title: 'About', slug: 'about', enabled: true, order: 2 },
+        { id: `p-${Date.now()}-3`, title: 'Contact', slug: 'contact', enabled: true, order: 3 },
+      ],
+      sections: [
+        { id: 's-hero', label: 'Hero Section', visible: true, order: 1 },
+      ],
+    };
+    setBusinesses((prev) => [...prev, newBiz]);
+    return newBiz;
+  };
+
+  const updateBusiness = (id, patch) => {
+    setBusinesses((prev) =>
+      prev.map((b) => (b.id === id ? { ...b, ...patch } : b))
+    );
+  };
+
+  const updateBusinessContent = (id, contentPatch) => {
+    setBusinesses((prev) =>
+      prev.map((b) =>
+        b.id === id ? { ...b, content: { ...b.content, ...contentPatch } } : b
+      )
+    );
+  };
+
+  const deleteBusiness = (id) => {
+    setBusinesses((prev) => prev.filter((b) => b.id !== id));
+  };
+
+  const addMedia = (item) => {
+    const newItem = {
+      id: `m-${Date.now()}`,
+      businessId: item.businessId,
+      name: item.name || 'Uploaded Asset',
+      url: item.url,
+      publicId: item.publicId || null,
+      section: item.section || 'General',
+    };
+    setMediaLibrary((prev) => [newItem, ...prev]);
+    return newItem;
+  };
+
+  const deleteMedia = (id) => {
+    setMediaLibrary((prev) => prev.filter((m) => m.id !== id));
+  };
+
+  const resetDemoData = () => {
+    setBusinesses(initialBusinesses);
+    setMediaLibrary(initialMediaLibrary);
+    localStorage.removeItem(STORAGE_KEY_BIZ);
+    localStorage.removeItem(STORAGE_KEY_MEDIA);
+  };
+
+  return (
+    <PlatformContext.Provider
+      value={{
+        businesses,
+        mediaLibrary,
+        adminUser,
+        login,
+        logout,
+        getBusinessBySlug,
+        addBusiness,
+        updateBusiness,
+        updateBusinessContent,
+        deleteBusiness,
+        addMedia,
+        deleteMedia,
+        resetDemoData,
+      }}
+    >
+      {children}
+    </PlatformContext.Provider>
+  );
+}
+
+export const usePlatform = () => {
+  const ctx = useContext(PlatformContext);
+  if (!ctx) throw new Error('usePlatform must be used within PlatformProvider');
+  return ctx;
+};

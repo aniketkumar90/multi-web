@@ -1,0 +1,64 @@
+{
+  "hostelease-pack": {
+    "08-app": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622826/showcasehub/assets/hostelease-pack/08-app.jpg",
+    "05-security": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622826/showcasehub/assets/hostelease-pack/05-security.jpg",
+    "06-maintenance": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622826/showcasehub/assets/hostelease-pack/06-maintenance.jpg",
+    "07-dashboard": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622826/showcasehub/assets/hostelease-pack/07-dashboard.jpg",
+    "04-study": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622827/showcasehub/assets/hostelease-pack/04-study.jpg",
+    "01-hero": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622827/showcasehub/assets/hostelease-pack/01-hero.jpg",
+    "03-mess": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622827/showcasehub/assets/hostelease-pack/03-mess.jpg",
+    "02-rooms": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622826/showcasehub/assets/hostelease-pack/02-rooms.jpg"
+  },
+  "glow-pack": {
+    "03-facial": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622827/showcasehub/assets/glow-pack/03-facial.jpg",
+    "02-hair": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622827/showcasehub/assets/glow-pack/02-hair.jpg",
+    "04-spa": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622827/showcasehub/assets/glow-pack/04-spa.jpg",
+    "01-hero": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622828/showcasehub/assets/glow-pack/01-hero.jpg",
+    "05-bridal": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622828/showcasehub/assets/glow-pack/05-bridal.jpg",
+    "06-nails": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622828/showcasehub/assets/glow-pack/06-nails.jpg",
+    "08-stylists": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622828/showcasehub/assets/glow-pack/08-stylists.jpg",
+    "07-interior": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622828/showcasehub/assets/glow-pack/07-interior.jpg"
+  },
+  "pharma-pack": {
+    "02-delivery": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622828/showcasehub/assets/pharma-pack/02-delivery.jpg",
+    "03-verify": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622828/showcasehub/assets/pharma-pack/03-verify.jpg",
+    "04-labs": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622829/showcasehub/assets/pharma-pack/04-labs.jpg",
+    "01-hero": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622829/showcasehub/assets/pharma-pack/01-hero.jpg",
+    "05-doctor": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622829/showcasehub/assets/pharma-pack/05-doctor.jpg",
+    "06-telemed": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622829/showcasehub/assets/pharma-pack/06-telemed.jpg",
+    "07-medicines": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622829/showcasehub/assets/pharma-pack/07-medicines.jpg",
+    "08-chronic": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622829/showcasehub/assets/pharma-pack/08-chronic.jpg",
+    "09-app": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622829/showcasehub/assets/pharma-pack/09-app.jpg"
+  },
+  "brew-pack": {
+    "03-bakery": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622830/showcasehub/assets/brew-pack/03-bakery.jpg",
+    "02-beans": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622830/showcasehub/assets/brew-pack/02-beans.jpg",
+    "01-hero": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622830/showcasehub/assets/brew-pack/01-hero.jpg",
+    "04-workspace": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622830/showcasehub/assets/brew-pack/04-workspace.jpg",
+    "05-collab": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622830/showcasehub/assets/brew-pack/05-collab.jpg",
+    "06-drinks": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622830/showcasehub/assets/brew-pack/06-drinks.jpg",
+    "07-roastery": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622830/showcasehub/assets/brew-pack/07-roastery.jpg",
+    "09-app": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622830/showcasehub/assets/brew-pack/09-app.jpg",
+    "08-outdoor": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622831/showcasehub/assets/brew-pack/08-outdoor.jpg"
+  },
+  "autofix-pack": {
+    "02-periodic": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622831/showcasehub/assets/autofix-pack/02-periodic.jpg",
+    "03-brake": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622831/showcasehub/assets/autofix-pack/03-brake.jpg",
+    "01-hero": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622831/showcasehub/assets/autofix-pack/01-hero.jpg",
+    "05-alignment": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622831/showcasehub/assets/autofix-pack/05-alignment.jpg",
+    "04-ac": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622831/showcasehub/assets/autofix-pack/04-ac.jpg",
+    "06-engine": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622831/showcasehub/assets/autofix-pack/06-engine.jpg",
+    "07-paint": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622831/showcasehub/assets/autofix-pack/07-paint.jpg",
+    "08-roadside": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622831/showcasehub/assets/autofix-pack/08-roadside.jpg"
+  },
+  "ration-pack": {
+    "01-hero": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622832/showcasehub/assets/ration-pack/01-hero.jpg",
+    "05-dairy": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622832/showcasehub/assets/ration-pack/05-dairy.jpg",
+    "04-kit": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622832/showcasehub/assets/ration-pack/04-kit.jpg",
+    "03-produce": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622832/showcasehub/assets/ration-pack/03-produce.jpg",
+    "06-deals": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622832/showcasehub/assets/ration-pack/06-deals.jpg",
+    "02-grains": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622832/showcasehub/assets/ration-pack/02-grains.jpg",
+    "07-rider": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622832/showcasehub/assets/ration-pack/07-rider.jpg",
+    "08-app": "https://res.cloudinary.com/dbwurlw7/image/upload/v1798622832/showcasehub/assets/ration-pack/08-app.jpg"
+  }
+}
