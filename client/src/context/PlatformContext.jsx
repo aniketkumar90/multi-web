@@ -104,16 +104,15 @@ export function PlatformProvider({ children }) {
   }, [adminUser]);
 
   const login = (email, password) => {
-    // Demo secure credentials (wired to Express JWT in server/)
     if (
-      email.trim().toLowerCase() === 'admin@showcasehub.com' &&
-      password === 'admin123'
+      email.trim().toLowerCase() === 'aniket@anyweb.com' &&
+      password === 'aniket@ak9097'
     ) {
-      const user = { name: 'Platform Admin', email: email.trim(), role: 'Super Admin' };
+      const user = { name: 'Aniket', email: email.trim(), role: 'Super Admin' };
       setAdminUser(user);
       return { ok: true, user };
     }
-    return { ok: false, error: 'Invalid email or password. Use admin@showcasehub.com / admin123' };
+    return { ok: false, error: 'Invalid email or password.' };
   };
 
   const logout = () => setAdminUser(null);

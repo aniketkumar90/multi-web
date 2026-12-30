@@ -6,8 +6,8 @@ import { usePlatform } from '../context/PlatformContext';
 export default function AdminLogin() {
   const { adminUser, login } = usePlatform();
   const navigate = useNavigate();
-  const [email, setEmail] = useState('admin@showcasehub.com');
-  const [password, setPassword] = useState('admin123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
   if (adminUser) {
@@ -38,11 +38,11 @@ export default function AdminLogin() {
           </div>
           <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Admin Sign In</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Manage all businesses, sections, pages & Cloudinary media.
+            Sign in to manage all businesses, sections & media.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+        <form onSubmit={handleSubmit} autoComplete="off" className="mt-7 space-y-4">
           {error && (
             <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700">
               {error}
@@ -56,6 +56,8 @@ export default function AdminLogin() {
               <input
                 type="email"
                 required
+                autoComplete="off"
+                placeholder="Enter admin email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 outline-none focus:border-teal-500 focus:bg-white"
@@ -70,6 +72,8 @@ export default function AdminLogin() {
               <input
                 type="password"
                 required
+                autoComplete="new-password"
+                placeholder="Enter password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-4 text-sm text-slate-900 outline-none focus:border-teal-500 focus:bg-white"
@@ -85,11 +89,6 @@ export default function AdminLogin() {
             <ArrowRight className="h-4 w-4" />
           </button>
         </form>
-
-        <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-3 text-center text-xs text-slate-600">
-          Demo: <span className="font-mono font-semibold text-teal-700">admin@showcasehub.com</span> /{' '}
-          <span className="font-mono font-semibold text-teal-700">admin123</span>
-        </div>
       </div>
     </div>
   );
