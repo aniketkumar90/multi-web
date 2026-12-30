@@ -6,6 +6,7 @@ import {
   FileEdit,
   Files,
   Images,
+  Sparkles,
   LogOut,
   ExternalLink,
   Layers,
@@ -23,6 +24,7 @@ export default function AdminLayout() {
 
   const navItems = [
     { to: '/admin', icon: LayoutDashboard, label: 'Overview', end: true },
+    { to: '/admin/banner', icon: Sparkles, label: 'Banner Studio' },
     { to: '/admin/businesses', icon: Building2, label: 'Businesses' },
     { to: '/admin/content', icon: FileEdit, label: 'All Sections Editor' },
     { to: '/admin/pages', icon: Files, label: 'Pages & Sections' },

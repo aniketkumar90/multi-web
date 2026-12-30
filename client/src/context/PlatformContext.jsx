@@ -6,6 +6,44 @@ const PlatformContext = createContext(null);
 const STORAGE_KEY_BIZ = 'showcasehub_businesses_v13';
 const STORAGE_KEY_MEDIA = 'showcasehub_media_v5';
 const STORAGE_KEY_AUTH = 'showcasehub_admin_auth_v1';
+const STORAGE_KEY_HERO = 'anyweb_hero_config_v1';
+
+export const defaultHeroConfig = {
+  gradStart: '#059669',
+  gradMid: '#0D9488',
+  gradEnd: '#0284C7',
+  heading: 'Our Digital Business Websites Showcase',
+  headingSize: 56,
+  headingColor: '#FFFFFF',
+  description:
+    'From luxury athletic clubs and specialty cafes to SaaS dashboards, pharmacies, and salons — explore complete standalone websites built with React, Tailwind & Cloudinary.',
+  descSize: 16,
+  descColor: '#ECFDF5',
+  showText: true,
+  showCarousel: true,
+  showActions: true,
+  slideSpeed: 2600,
+  carouselAutoPlay: true,
+  carouselMode: 'auto',
+  carouselCard1: 'the-spice-table',
+  carouselCard2: 'apex-athletic',
+  carouselCard3: 'hostelease',
+  carouselOverrides: {
+    card1: { image: '', heading: '', category: '', buttonText: '', buttonLink: '' },
+    card2: { image: '', heading: '', category: '', buttonText: '', buttonLink: '' },
+    card3: { image: '', heading: '', category: '', buttonText: '', buttonLink: '' },
+  },
+  carouselCatColor: '#5EEAD4',
+  carouselTitleColor: '#FFFFFF',
+  carouselHeight: 360,
+  carouselWidth: 300,
+  carouselSideOpacity: 80,
+  primaryBtnText: 'Explore All Sites',
+  primaryBtnColor: '#F97316',
+  secondaryBtnText: 'Book a Demo',
+  ratingText: '4.9/5',
+  ratingSubtext: 'Live Websites • Full View • Admin CMS',
+};
 
 function sanitizeUrl(url) {
   if (typeof url !== 'string') return url;
@@ -66,6 +104,32 @@ export function PlatformProvider({ children }) {
       return null;
     }
   });
+
+  const [heroConfig, setHeroConfig] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_HERO);
+      return saved ? { ...defaultHeroConfig, ...JSON.parse(saved) } : defaultHeroConfig;
+    } catch {
+      return defaultHeroConfig;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_HERO, JSON.stringify(heroConfig));
+    } catch {
+      // Ignore
+    }
+  }, [heroConfig]);
+
+  const updateHeroConfig = (patch) => {
+    setHeroConfig((prev) => ({ ...prev, ...patch }));
+  };
+
+  const resetHeroConfig = () => {
+    setHeroConfig(defaultHeroConfig);
+    localStorage.removeItem(STORAGE_KEY_HERO);
+  };
 
   useEffect(() => {
     try {
@@ -221,6 +285,9 @@ export function PlatformProvider({ children }) {
         businesses,
         mediaLibrary,
         adminUser,
+        heroConfig,
+        updateHeroConfig,
+        resetHeroConfig,
         login,
         logout,
         getBusinessBySlug,

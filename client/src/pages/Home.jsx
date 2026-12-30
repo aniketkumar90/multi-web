@@ -13,7 +13,7 @@ import { usePlatform } from '../context/PlatformContext';
 import BusinessCard from '../components/showcase/BusinessCard';
 
 export default function Home() {
-  const { businesses } = usePlatform();
+  const { businesses, heroConfig } = usePlatform();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [activeSlide, setActiveSlide] = useState(0);
 
@@ -21,13 +21,54 @@ export default function Home() {
     .filter((b) => b.active)
     .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
 
+  const ov = heroConfig.carouselOverrides || {};
+  const customCarouselList = [
+    { biz: activeBusinesses.find((b) => b.slug === heroConfig.carouselCard1), slot: 'card1' },
+    { biz: activeBusinesses.find((b) => b.slug === heroConfig.carouselCard2), slot: 'card2' },
+    { biz: activeBusinesses.find((b) => b.slug === heroConfig.carouselCard3), slot: 'card3' },
+  ]
+    .filter((entry) => Boolean(entry.biz))
+    .map(({ biz, slot }) => {
+      const o = ov[slot] || {};
+      return {
+        key: `${slot}-${biz.id}`,
+        biz,
+        image: o.image || biz.content?.heroImage || biz.thumbnail,
+        heading: o.heading || biz.name,
+        category: o.category || biz.category,
+        btnText: o.buttonText || `Explore ${biz.name.split(' ')[0]}`,
+        btnLink: o.buttonLink || `/business/${biz.slug}`,
+      };
+    });
+
+  const carouselPool =
+    heroConfig.carouselMode === 'custom' && customCarouselList.length >= 1
+      ? customCarouselList
+      : activeBusinesses.map((biz) => ({
+          key: biz.id,
+          biz,
+          image: biz.content?.heroImage || biz.thumbnail,
+          heading: biz.name,
+          category: biz.category,
+          btnText: `Explore ${biz.name.split(' ')[0]}`,
+          btnLink: `/business/${biz.slug}`,
+        }));
+
   useEffect(() => {
-    if (activeBusinesses.length < 2) return;
+    if (carouselPool.length < 2 || !heroConfig.showCarousel || heroConfig.carouselAutoPlay === false) return;
     const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % activeBusinesses.length);
-    }, 2600);
+      setActiveSlide((prev) => (prev + 1) % carouselPool.length);
+    }, heroConfig.slideSpeed || 2600);
     return () => clearInterval(timer);
-  }, [activeBusinesses.length]);
+  }, [carouselPool.length, heroConfig.slideSpeed, heroConfig.showCarousel, heroConfig.carouselAutoPlay]);
+
+  useEffect(() => {
+    if (heroConfig.carouselMode === 'custom' && customCarouselList.length >= 2) {
+      setActiveSlide(1);
+    } else {
+      setActiveSlide(0);
+    }
+  }, [heroConfig.carouselMode, heroConfig.carouselCard1, heroConfig.carouselCard2, heroConfig.carouselCard3]);
 
   const categories = ['All', ...new Set(activeBusinesses.map((b) => b.category))];
   const filtered =
@@ -35,160 +76,211 @@ export default function Home() {
       ? activeBusinesses
       : activeBusinesses.filter((b) => b.category === selectedCategory);
 
-  const total = activeBusinesses.length || 1;
+  const total = carouselPool.length || 1;
   const centerIdx = activeSlide % total;
-  const leftIdx = (centerIdx - 1 + total) % total;
-  const rightIdx = (centerIdx + 1) % total;
 
-  const centerBiz = activeBusinesses[centerIdx];
-  const leftBiz = activeBusinesses[leftIdx];
-  const rightBiz = activeBusinesses[rightIdx];
+  const centerH = heroConfig.carouselHeight || 360;
+  const centerW = heroConfig.carouselWidth || 300;
+  const sideOpacity = (heroConfig.carouselSideOpacity ?? 80) / 100;
 
   return (
     <div>
-      {/* Vibrant Emerald → Teal → Ocean Blue Hero */}
+      {/* Customizable Gradient Hero (Controlled via /admin/banner) */}
       <section
         className="relative overflow-hidden text-white"
         style={{
-          background:
-            'linear-gradient(115deg, #059669 0%, #0D9488 45%, #0284C7 100%)',
+          background: `linear-gradient(115deg, ${heroConfig.gradStart} 0%, ${heroConfig.gradMid} 45%, ${heroConfig.gradEnd} 100%)`,
         }}
       >
         <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 left-1/4 h-80 w-80 rounded-full bg-emerald-300/15 blur-3xl" />
 
         <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 py-14 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-24">
-          {/* Headline + Subtext (Always Top on Mobile & Left-Top on Desktop) */}
-          <div className="order-1 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
-            <h1 className="text-4xl font-black uppercase leading-[1.06] tracking-tight sm:text-5xl lg:text-[56px]">
-              Our Digital Business Websites Showcase
-            </h1>
-            <p className="mt-5 max-w-lg text-sm leading-relaxed text-emerald-50/90 sm:text-base">
-              From luxury athletic clubs and specialty cafes to SaaS dashboards, pharmacies, and
-              salons — explore complete standalone websites built with React, Tailwind & Cloudinary.
-            </p>
-          </div>
-
-          {/* Right Interactive 3D Stacked Card Carousel (Middle on Mobile, Right Column on Desktop) */}
-          {centerBiz && (
-            <div className="relative order-2 flex h-[320px] items-center justify-center sm:h-[380px] lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1">
-              {/* Left peeking card */}
-              {leftBiz && (
-                <button
-                  key={`left-${leftBiz.id}`}
-                  onClick={() => setActiveSlide(leftIdx)}
-                  className="animate-fadeIn absolute left-0 sm:left-4 z-10 h-[240px] w-[180px] sm:h-[290px] sm:w-[240px] overflow-hidden rounded-2xl border border-white/25 bg-slate-900 shadow-2xl opacity-80 transition-transform duration-300 ease-out hover:opacity-100 hover:-translate-x-1 hover:scale-[1.02]"
-                >
-                  <img
-                    src={leftBiz.content?.heroImage || leftBiz.thumbnail}
-                    alt={leftBiz.name}
-                    className="h-full w-full object-cover object-center"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
-                  <p className="absolute bottom-4 left-4 right-4 truncate text-left text-xs font-bold text-white">
-                    {leftBiz.name}
-                  </p>
-                </button>
-              )}
-
-              {/* Right peeking card */}
-              {rightBiz && (
-                <button
-                  key={`right-${rightBiz.id}`}
-                  onClick={() => setActiveSlide(rightIdx)}
-                  className="animate-fadeIn absolute right-0 sm:right-4 z-10 h-[240px] w-[180px] sm:h-[290px] sm:w-[240px] overflow-hidden rounded-2xl border border-white/25 bg-slate-900 shadow-2xl opacity-80 transition-transform duration-300 ease-out hover:opacity-100 hover:translate-x-1 hover:scale-[1.02]"
-                >
-                  <img
-                    src={rightBiz.content?.heroImage || rightBiz.thumbnail}
-                    alt={rightBiz.name}
-                    className="h-full w-full object-cover object-center"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
-                  <p className="absolute bottom-4 left-4 right-4 truncate text-left text-xs font-bold text-white">
-                    {rightBiz.name}
-                  </p>
-                </button>
-              )}
-
-              {/* Elevated Center Active Card */}
-              <div
-                key={`center-${centerBiz.id}`}
-                className="animate-fadeIn relative z-20 h-[300px] w-[240px] sm:h-[360px] sm:w-[300px] overflow-hidden rounded-3xl border border-white/40 bg-slate-900 shadow-[0_30px_70px_rgba(0,0,0,0.4)] transition-transform duration-300 ease-out hover:scale-[1.02]"
+          {/* Headline + Subtext */}
+          {heroConfig.showText && (
+            <div className="order-1 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
+              <h1
+                className="font-black uppercase leading-[1.08] tracking-tight break-words"
+                style={{
+                  fontSize: `clamp(1.85rem, 4.2vw, ${heroConfig.headingSize}px)`,
+                  color: heroConfig.headingColor,
+                }}
               >
-                <img
-                  src={centerBiz.content?.heroImage || centerBiz.thumbnail}
-                  alt={centerBiz.name}
-                  className="h-full w-full object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-teal-300">
-                    {centerBiz.category}
-                  </span>
-                  <h3 className="mt-0.5 text-xl font-extrabold leading-tight">
-                    {centerBiz.name}
-                  </h3>
-                  <Link
-                    to={`/business/${centerBiz.slug}`}
-                    className="mt-3 flex w-full items-center justify-between rounded-xl border border-white/30 bg-white/15 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-md transition hover:bg-orange-500 hover:border-orange-500"
+                {heroConfig.heading}
+              </h1>
+              <p
+                className="mt-5 max-w-lg leading-relaxed"
+                style={{
+                  fontSize: `${heroConfig.descSize}px`,
+                  color: heroConfig.descColor,
+                }}
+              >
+                {heroConfig.description}
+              </p>
+            </div>
+          )}
+
+          {/* Right Interactive 3D Stacked Card Carousel (Smooth Continuous Glide) */}
+          {heroConfig.showCarousel && carouselPool.length > 0 && (
+            <div
+              className="relative order-2 flex items-center justify-center lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1"
+              style={{ minHeight: `${Math.max(310, centerH + 24)}px` }}
+            >
+              {carouselPool.map((item, idx) => {
+                let offset = idx - centerIdx;
+                if (total > 2) {
+                  if (offset > total / 2) offset -= total;
+                  if (offset < -total / 2) offset += total;
+                } else if (total === 2 && offset === -1) {
+                  offset = 1;
+                }
+
+                const isCenter = offset === 0;
+                const isLeft = offset === -1;
+                const isRight = offset === 1;
+
+                const transform = isCenter
+                  ? 'translate3d(0, 0, 0) scale(1)'
+                  : isLeft
+                    ? 'translate3d(-52%, 0, 0) scale(0.8)'
+                    : isRight
+                      ? 'translate3d(52%, 0, 0) scale(0.8)'
+                      : offset < -1
+                        ? 'translate3d(-34%, 0, 0) scale(0.64)'
+                        : 'translate3d(34%, 0, 0) scale(0.64)';
+
+                const opacity = isCenter ? 1 : isLeft || isRight ? sideOpacity : 0;
+                const zIndex = isCenter ? 30 : isLeft || isRight ? 20 : 10;
+
+                return (
+                  <div
+                    key={item.key}
+                    onClick={() => {
+                      if (!isCenter) setActiveSlide(idx);
+                    }}
+                    style={{
+                      height: `${centerH}px`,
+                      width: `${centerW}px`,
+                      transform,
+                      opacity,
+                      zIndex,
+                      pointerEvents: isCenter || isLeft || isRight ? 'auto' : 'none',
+                      transition:
+                        'transform 750ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease, box-shadow 600ms ease',
+                      willChange: 'transform, opacity',
+                    }}
+                    className={`absolute max-w-[76vw] overflow-hidden rounded-3xl bg-slate-900 ${
+                      isCenter
+                        ? 'border border-white/40 shadow-[0_30px_70px_rgba(0,0,0,0.42)]'
+                        : 'cursor-pointer border border-white/25 shadow-2xl hover:!opacity-100'
+                    }`}
                   >
-                    <span>Explore {centerBiz.name.split(' ')[0]}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                    <img
+                      src={item.image}
+                      alt={item.heading}
+                      className="h-full w-full object-cover object-center"
+                    />
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-t transition-opacity duration-500 ${
+                        isCenter
+                          ? 'from-slate-950/90 via-slate-950/25 to-transparent'
+                          : 'from-slate-950/90 via-slate-950/30 to-transparent'
+                      }`}
+                    />
+                    <div className="absolute bottom-5 left-5 right-5">
+                      <span
+                        className="block text-[10px] font-bold uppercase tracking-widest transition-opacity duration-500"
+                        style={{
+                          color: heroConfig.carouselCatColor || '#5EEAD4',
+                          opacity: isCenter ? 1 : 0,
+                        }}
+                      >
+                        {item.category}
+                      </span>
+                      <h3
+                        className={`mt-0.5 truncate font-extrabold leading-tight transition-all duration-500 ${
+                          isCenter ? 'text-xl' : 'text-sm'
+                        }`}
+                        style={{ color: heroConfig.carouselTitleColor || '#FFFFFF' }}
+                      >
+                        {item.heading}
+                      </h3>
+                      <div
+                        className="overflow-hidden transition-all duration-500"
+                        style={{
+                          maxHeight: isCenter ? '56px' : '0px',
+                          opacity: isCenter ? 1 : 0,
+                          marginTop: isCenter ? '12px' : '0px',
+                        }}
+                      >
+                        <Link
+                          to={item.btnLink}
+                          onClick={(e) => e.stopPropagation()}
+                          className="flex w-full items-center justify-between rounded-xl border border-white/30 bg-white/15 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-md transition hover:border-orange-500 hover:bg-orange-500"
+                        >
+                          <span>{item.btnText}</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Buttons + Rating */}
+          {heroConfig.showActions && (
+            <div className="order-3 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
+              <div className="flex flex-wrap items-center gap-3.5">
+                <Link
+                  to="/projects"
+                  style={{ backgroundColor: heroConfig.primaryBtnColor }}
+                  className="inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-white shadow-xl transition hover:brightness-110"
+                >
+                  {heroConfig.primaryBtnText}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-slate-950/90 px-6 py-3.5 text-sm font-bold text-white shadow-xl transition hover:bg-slate-900"
+                >
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  {heroConfig.secondaryBtnText}
+                </Link>
+              </div>
+
+              {/* Trust Avatar Chips + Rating */}
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <div className="flex -space-x-2">
+                  {[
+                    { label: 'AX', bg: 'bg-slate-900' },
+                    { label: 'HE', bg: 'bg-orange-500' },
+                    { label: 'AF', bg: 'bg-slate-800' },
+                    { label: 'PQ', bg: 'bg-amber-500' },
+                  ].map((a) => (
+                    <span
+                      key={a.label}
+                      className={`flex h-8 w-8 items-center justify-center rounded-full text-[10px] font-black text-white ring-2 ring-white ${a.bg}`}
+                    >
+                      {a.label}
+                    </span>
+                  ))}
+                </div>
+                <div className="leading-tight">
+                  <div className="flex items-center gap-1 text-amber-300">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                    ))}
+                    <span className="ml-1 text-xs font-bold text-white">{heroConfig.ratingText}</span>
+                  </div>
+                  <p className="text-[11px] text-emerald-50/85">
+                    {activeBusinesses.length} {heroConfig.ratingSubtext}
+                  </p>
                 </div>
               </div>
             </div>
           )}
-
-          {/* Buttons + Rating (BELOW Cards on Mobile, Left-Bottom on Desktop) */}
-          <div className="order-3 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
-            <div className="flex flex-wrap items-center gap-3.5">
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-orange-900/25 transition hover:bg-orange-600"
-              >
-                Explore All Sites
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-slate-950/90 px-6 py-3.5 text-sm font-bold text-white shadow-xl transition hover:bg-slate-900"
-              >
-                <Play className="h-3.5 w-3.5 fill-current" />
-                Book a Demo
-              </Link>
-            </div>
-
-            {/* Trust Avatar Chips + Rating */}
-            <div className="mt-7 flex flex-wrap items-center gap-4">
-              <div className="flex -space-x-2">
-                {[
-                  { label: 'AX', bg: 'bg-slate-900' },
-                  { label: 'HE', bg: 'bg-orange-500' },
-                  { label: 'AF', bg: 'bg-slate-800' },
-                  { label: 'PQ', bg: 'bg-amber-500' },
-                ].map((a) => (
-                  <span
-                    key={a.label}
-                    className={`flex h-8 w-8 items-center justify-center rounded-full text-[10px] font-black text-white ring-2 ring-white ${a.bg}`}
-                  >
-                    {a.label}
-                  </span>
-                ))}
-              </div>
-              <div className="leading-tight">
-                <div className="flex items-center gap-1 text-amber-300">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-current" />
-                  ))}
-                  <span className="ml-1 text-xs font-bold text-white">4.9/5</span>
-                </div>
-                <p className="text-[11px] text-emerald-50/85">
-                  {activeBusinesses.length} Live Websites • Full View • Admin CMS
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 

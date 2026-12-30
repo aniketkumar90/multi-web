@@ -17,6 +17,7 @@ import BusinessManager from './pages/admin/BusinessManager';
 import ContentEditor from './pages/admin/ContentEditor';
 import PageManager from './pages/admin/PageManager';
 import MediaLibrary from './pages/admin/MediaLibrary';
+import BannerEditor from './pages/admin/BannerEditor';
 
 import NotFound from './components/common/NotFound';
 
@@ -41,6 +42,7 @@ export default function App() {
           {/* Protected Admin Dashboard */}
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
+            <Route path="banner" element={<BannerEditor />} />
             <Route path="businesses" element={<BusinessManager />} />
             <Route path="content" element={<ContentEditor />} />
             <Route path="pages" element={<PageManager />} />
