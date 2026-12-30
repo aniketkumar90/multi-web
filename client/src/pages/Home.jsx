@@ -117,7 +117,7 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right Interactive 3D Stacked Card Carousel */}
+          {/* Right Interactive 3D Stacked Card Carousel (Original Tall Cards + Clean HD Hero Photos!) */}
           {centerBiz && (
             <div className="relative flex items-center justify-center lg:col-span-6 h-[340px] sm:h-[390px]">
               {/* Left peeking card */}
@@ -127,9 +127,9 @@ export default function Home() {
                   className="absolute left-0 sm:left-4 z-10 h-[250px] w-[195px] sm:h-[290px] sm:w-[240px] overflow-hidden rounded-2xl border border-white/25 bg-slate-900 shadow-2xl opacity-85 transition-all duration-500 hover:opacity-100 hover:-translate-x-1"
                 >
                   <img
-                    src={leftBiz.thumbnail}
+                    src={leftBiz.content?.heroImage || leftBiz.thumbnail}
                     alt={leftBiz.name}
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
                   <p className="absolute bottom-4 left-4 right-4 truncate text-left text-xs font-bold text-white">
@@ -145,9 +145,9 @@ export default function Home() {
                   className="absolute right-0 sm:right-4 z-10 h-[250px] w-[195px] sm:h-[290px] sm:w-[240px] overflow-hidden rounded-2xl border border-white/25 bg-slate-900 shadow-2xl opacity-85 transition-all duration-500 hover:opacity-100 hover:translate-x-1"
                 >
                   <img
-                    src={rightBiz.thumbnail}
+                    src={rightBiz.content?.heroImage || rightBiz.thumbnail}
                     alt={rightBiz.name}
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover object-center"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
                   <p className="absolute bottom-4 left-4 right-4 truncate text-left text-xs font-bold text-white">
@@ -157,11 +157,11 @@ export default function Home() {
               )}
 
               {/* Elevated Center Active Card */}
-              <div className="relative z-20 h-[310px] w-[250px] sm:h-[360px] sm:w-[300px] overflow-hidden rounded-3xl border border-white/40 bg-white shadow-[0_30px_70px_rgba(0,0,0,0.4)] transition-all duration-500">
+              <div className="relative z-20 h-[310px] w-[250px] sm:h-[360px] sm:w-[300px] overflow-hidden rounded-3xl border border-white/40 bg-slate-900 shadow-[0_30px_70px_rgba(0,0,0,0.4)] transition-all duration-500">
                 <img
-                  src={centerBiz.thumbnail}
+                  src={centerBiz.content?.heroImage || centerBiz.thumbnail}
                   alt={centerBiz.name}
-                  className="h-full w-full object-cover object-top"
+                  className="h-full w-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 text-white">
