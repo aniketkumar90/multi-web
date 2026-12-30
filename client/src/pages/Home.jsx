@@ -25,7 +25,7 @@ export default function Home() {
     if (activeBusinesses.length < 2) return;
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % activeBusinesses.length);
-    }, 4200);
+    }, 2600);
     return () => clearInterval(timer);
   }, [activeBusinesses.length]);
 
@@ -57,9 +57,9 @@ export default function Home() {
         <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 left-1/4 h-80 w-80 rounded-full bg-emerald-300/15 blur-3xl" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-24">
-          {/* Left Copy Column */}
-          <div className="lg:col-span-6">
+        <div className="relative mx-auto flex max-w-7xl flex-col gap-10 px-4 py-14 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-24">
+          {/* Headline + Subtext (Always Top on Mobile & Left-Top on Desktop) */}
+          <div className="order-1 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
             <h1 className="text-4xl font-black uppercase leading-[1.06] tracking-tight sm:text-5xl lg:text-[56px]">
               Our Digital Business Websites Showcase
             </h1>
@@ -67,9 +67,82 @@ export default function Home() {
               From luxury athletic clubs and specialty cafes to SaaS dashboards, pharmacies, and
               salons — explore complete standalone websites built with React, Tailwind & Cloudinary.
             </p>
+          </div>
 
-            {/* Buttons */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          {/* Right Interactive 3D Stacked Card Carousel (Middle on Mobile, Right Column on Desktop) */}
+          {centerBiz && (
+            <div className="relative order-2 flex h-[320px] items-center justify-center sm:h-[380px] lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1">
+              {/* Left peeking card */}
+              {leftBiz && (
+                <button
+                  key={`left-${leftBiz.id}`}
+                  onClick={() => setActiveSlide(leftIdx)}
+                  className="animate-fadeIn absolute left-0 sm:left-4 z-10 h-[240px] w-[180px] sm:h-[290px] sm:w-[240px] overflow-hidden rounded-2xl border border-white/25 bg-slate-900 shadow-2xl opacity-80 transition-transform duration-300 ease-out hover:opacity-100 hover:-translate-x-1 hover:scale-[1.02]"
+                >
+                  <img
+                    src={leftBiz.content?.heroImage || leftBiz.thumbnail}
+                    alt={leftBiz.name}
+                    className="h-full w-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
+                  <p className="absolute bottom-4 left-4 right-4 truncate text-left text-xs font-bold text-white">
+                    {leftBiz.name}
+                  </p>
+                </button>
+              )}
+
+              {/* Right peeking card */}
+              {rightBiz && (
+                <button
+                  key={`right-${rightBiz.id}`}
+                  onClick={() => setActiveSlide(rightIdx)}
+                  className="animate-fadeIn absolute right-0 sm:right-4 z-10 h-[240px] w-[180px] sm:h-[290px] sm:w-[240px] overflow-hidden rounded-2xl border border-white/25 bg-slate-900 shadow-2xl opacity-80 transition-transform duration-300 ease-out hover:opacity-100 hover:translate-x-1 hover:scale-[1.02]"
+                >
+                  <img
+                    src={rightBiz.content?.heroImage || rightBiz.thumbnail}
+                    alt={rightBiz.name}
+                    className="h-full w-full object-cover object-center"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
+                  <p className="absolute bottom-4 left-4 right-4 truncate text-left text-xs font-bold text-white">
+                    {rightBiz.name}
+                  </p>
+                </button>
+              )}
+
+              {/* Elevated Center Active Card */}
+              <div
+                key={`center-${centerBiz.id}`}
+                className="animate-fadeIn relative z-20 h-[300px] w-[240px] sm:h-[360px] sm:w-[300px] overflow-hidden rounded-3xl border border-white/40 bg-slate-900 shadow-[0_30px_70px_rgba(0,0,0,0.4)] transition-transform duration-300 ease-out hover:scale-[1.02]"
+              >
+                <img
+                  src={centerBiz.content?.heroImage || centerBiz.thumbnail}
+                  alt={centerBiz.name}
+                  className="h-full w-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
+                <div className="absolute bottom-5 left-5 right-5 text-white">
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-teal-300">
+                    {centerBiz.category}
+                  </span>
+                  <h3 className="mt-0.5 text-xl font-extrabold leading-tight">
+                    {centerBiz.name}
+                  </h3>
+                  <Link
+                    to={`/business/${centerBiz.slug}`}
+                    className="mt-3 flex w-full items-center justify-between rounded-xl border border-white/30 bg-white/15 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-md transition hover:bg-orange-500 hover:border-orange-500"
+                  >
+                    <span>Explore {centerBiz.name.split(' ')[0]}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Buttons + Rating (BELOW Cards on Mobile, Left-Bottom on Desktop) */}
+          <div className="order-3 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
+            <div className="flex flex-wrap items-center gap-3.5">
               <Link
                 to="/projects"
                 className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-orange-900/25 transition hover:bg-orange-600"
@@ -87,7 +160,7 @@ export default function Home() {
             </div>
 
             {/* Trust Avatar Chips + Rating */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-wrap items-center gap-4">
               <div className="flex -space-x-2">
                 {[
                   { label: 'AX', bg: 'bg-slate-900' },
@@ -116,72 +189,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-
-          {/* Right Interactive 3D Stacked Card Carousel (Original Tall Cards + Clean HD Hero Photos!) */}
-          {centerBiz && (
-            <div className="relative flex items-center justify-center lg:col-span-6 h-[340px] sm:h-[390px]">
-              {/* Left peeking card */}
-              {leftBiz && (
-                <button
-                  onClick={() => setActiveSlide(leftIdx)}
-                  className="absolute left-0 sm:left-4 z-10 h-[250px] w-[195px] sm:h-[290px] sm:w-[240px] overflow-hidden rounded-2xl border border-white/25 bg-slate-900 shadow-2xl opacity-85 transition-all duration-500 hover:opacity-100 hover:-translate-x-1"
-                >
-                  <img
-                    src={leftBiz.content?.heroImage || leftBiz.thumbnail}
-                    alt={leftBiz.name}
-                    className="h-full w-full object-cover object-center"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
-                  <p className="absolute bottom-4 left-4 right-4 truncate text-left text-xs font-bold text-white">
-                    {leftBiz.name}
-                  </p>
-                </button>
-              )}
-
-              {/* Right peeking card */}
-              {rightBiz && (
-                <button
-                  onClick={() => setActiveSlide(rightIdx)}
-                  className="absolute right-0 sm:right-4 z-10 h-[250px] w-[195px] sm:h-[290px] sm:w-[240px] overflow-hidden rounded-2xl border border-white/25 bg-slate-900 shadow-2xl opacity-85 transition-all duration-500 hover:opacity-100 hover:translate-x-1"
-                >
-                  <img
-                    src={rightBiz.content?.heroImage || rightBiz.thumbnail}
-                    alt={rightBiz.name}
-                    className="h-full w-full object-cover object-center"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent" />
-                  <p className="absolute bottom-4 left-4 right-4 truncate text-left text-xs font-bold text-white">
-                    {rightBiz.name}
-                  </p>
-                </button>
-              )}
-
-              {/* Elevated Center Active Card */}
-              <div className="relative z-20 h-[310px] w-[250px] sm:h-[360px] sm:w-[300px] overflow-hidden rounded-3xl border border-white/40 bg-slate-900 shadow-[0_30px_70px_rgba(0,0,0,0.4)] transition-all duration-500">
-                <img
-                  src={centerBiz.content?.heroImage || centerBiz.thumbnail}
-                  alt={centerBiz.name}
-                  className="h-full w-full object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-teal-300">
-                    {centerBiz.category}
-                  </span>
-                  <h3 className="mt-0.5 text-xl font-extrabold leading-tight">
-                    {centerBiz.name}
-                  </h3>
-                  <Link
-                    to={`/business/${centerBiz.slug}`}
-                    className="mt-3 flex w-full items-center justify-between rounded-xl border border-white/30 bg-white/15 px-4 py-2.5 text-xs font-bold text-white backdrop-blur-md transition hover:bg-orange-500 hover:border-orange-500"
-                  >
-                    <span>Explore {centerBiz.name.split(' ')[0]}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
